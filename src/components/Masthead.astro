@@ -5,6 +5,8 @@ interface Props {
 
 const { activeSection } = Astro.props;
 
+import ThemeToggle from './ThemeToggle.astro';
+
 const sections = [
   { name: 'News', slug: 'news' },
   { name: 'Feature', slug: 'feature' },
@@ -43,6 +45,7 @@ const sections = [
   </nav>
   <div class="masthead-tools">
     <a href="/issue/" class="issue-link">Current issue</a>
+    <ThemeToggle />
     <button
       class="icon-button search-toggle"
       aria-label="Open search"

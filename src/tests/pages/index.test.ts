@@ -16,24 +16,29 @@ describe('Homepage', () => {
     expect(astro).toContain('Footer');
   });
 
-  it('has hero package section', () => {
-    expect(astro).toContain('hero-package');
+  it('has front page above-fold section', () => {
+    expect(astro).toContain('front-above-fold');
   });
 
-  it('has section rail sections', () => {
-    expect(astro).toContain('section-rail');
+  it('has inside-this-edition desk cards', () => {
+    expect(astro).toContain('inside-desk');
   });
 
-  it('has newsletter band', () => {
-    expect(astro).toContain('newsletter-band');
+  it('has front page newsletter band', () => {
+    expect(astro).toContain('front-newsletter');
   });
 
-  it('has issue band', () => {
-    expect(astro).toContain('IssueBand');
+  it('has current issue and PDF actions in the edition strip', () => {
+    expect(astro).toContain('edition-strip');
+    expect(astro).toContain('Read the issue');
+    expect(astro).toContain('/issues/vol-04-issue-01/pdf/');
   });
 
-  it('has section index', () => {
-    expect(astro).toContain('section-index');
+  it('has a numbered text-only headline rail without the repeated issue card', () => {
+    expect(astro).toContain('front-headline-rail');
+    expect(astro).toContain('front-headline-item');
+    expect(astro).not.toContain('IssueBand');
+    expect(astro).not.toContain('<header class="front-flag wrap">');
   });
 
   it('has scoped <style> block', () => {

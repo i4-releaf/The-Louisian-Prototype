@@ -39,6 +39,74 @@
   --darkgold: #8A6D1F;
   --blue: #BFDBFE;
 
+  /* ==========================================================================
+     Dark theme tokens
+     ========================================================================== */
+  [data-theme="dark"] {
+    --base: #0F2342;
+    --surface: #162B4D;
+    --ink: #FFFDF8;
+    --ink-2: #BFDBFE;
+    --line: #162B4D;
+    --navy: #FFFDF8;
+    --paper: #0F2342;
+    --gold: #FBBF24;
+    --darkgold: #F59E0B;
+    --blue: #93C5FD;
+
+    --border: 1px solid var(--line);
+    --shadow: none;
+
+    body {
+      background: var(--base);
+      color: var(--ink);
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom-color: var(--line);
+    }
+
+    a {
+      color: var(--gold);
+    }
+    a:hover {
+      color: var(--accent-dark);
+    }
+
+    .card,
+    .hero,
+    .article-hero,
+    .issue-card,
+    .newsletter-band {
+      background: var(--surface);
+      border-color: var(--line);
+    }
+
+    .footer {
+      background: var(--base);
+      border-top-color: var(--line);
+    }
+
+    .mobile-nav {
+      background-color: var(--paper);
+    }
+
+    .breaking-ticker {
+      background: var(--paper);
+      color: var(--ink);
+      border-bottom-color: var(--line);
+    }
+    .breaking-ticker .ticker-label {
+      background: var(--gold);
+      color: var(--paper);
+    }
+    .breaking-ticker .ticker-item {
+      color: var(--ink);
+      border-right-color: rgba(15, 35, 66, 0.3);
+    }
+  }
+
   /* FORM — Warm Editorial: radius 0 or 2px */
   --radius: 0;
   --radius-sm: 2px;

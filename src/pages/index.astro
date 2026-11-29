@@ -3,77 +3,91 @@ import Layout from '../components/Layout.astro';
 import Masthead from '../components/Masthead.astro';
 import Footer from '../components/Footer.astro';
 import StoryCard from '../components/StoryCard.astro';
-import Photo from '../components/Photo.astro';
-import IssueBand from '../components/IssueBand.astro';
 import VideoSection from '../components/VideoSection.astro';
 import { stories } from '../data/stories';
 import { videos } from '../data/videos';
 import { sections, sectionSlug } from '../data/sections';
 
 const lead = stories[0];
-const secondary = stories.slice(1, 3);
-const rest = stories.slice(3);
+const secondary = stories.slice(1, 5);
 ---
 
-<Layout title="The Louisian — Student Journalism at Saint Louis University BEds" description="The official student publication of Saint Louis University Basic Education School, Senior High Department.">
-  <Masthead />
+  <Layout title="The Louisian — Front Page">
+    <Masthead />
 
-  <!-- Hero package: ABS-CBN style featured story -->
-  <section class="wrap hero-package" aria-label="Featured stories">
-    <StoryCard story={lead} variant="lead" />
-    <div class="hero-secondary">
-      {secondary.map((story, i) => (
-        <StoryCard key={story.slug} story={story} variant="secondary" />
+  <!-- Compact edition line: the shared masthead above already carries the full identity. -->
+  <nav class="edition-strip wrap" aria-label="Current print issue">
+    <p class="edition-meta"><span>Current issue</span> Vol. 04 · No. 1 <i aria-hidden="true">/</i> S.Y. 2026–2027</p>
+    <div class="edition-actions">
+      <a href="/issues/vol-04-issue-01/">Read the issue <span aria-hidden="true">→</span></a>
+      <a href="/issues/vol-04-issue-01/pdf/">Download PDF</a>
+    </div>
+  </nav>
+
+  <!-- Lead package: one dominant story beside a text-only latest-headlines rail. -->
+  <section class="front-above-fold wrap">
+    <div class="front-lead-col">
+      <div class="front-lead-card-wrapper">
+        <StoryCard story={lead} variant="lead" />
+      </div>
+    </div>
+    <aside class="front-headline-rail" aria-labelledby="front-headlines-title">
+      <div class="rail-heading">
+        <span class="rail-kicker">On the record</span>
+        <h2 id="front-headlines-title">The latest</h2>
+      </div>
+      {secondary.map((s, i) => (
+        <article key={s.slug} class="front-headline-item">
+          <span class="headline-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="headline-copy">
+            <p class="headline-meta">{s.section}<span aria-hidden="true"> · </span>{s.date}</p>
+            <h3><a href={`/article/${s.slug}/`}>{s.title}</a></h3>
+          </div>
+        </article>
       ))}
+    </aside>
+  </section>
+
+  <!-- Below the fold: Inside this edition — all eight desks -->
+  <section class="front-inside wrap">
+    <div class="inside-header">
+      <span class="inside-kicker"><span></span>INSIDE THIS EDITION</span>
+      <h2 class="inside-title">From the desks</h2>
+    </div>
+    <div class="inside-grid">
+      {sections.map((section) => {
+        const sectionStories = stories.filter((s) => s.section === section);
+        const deskLead = sectionStories[0];
+        return (
+          <article key={sectionSlug(section)} class="inside-desk">
+            <div class="desk-number">{String(sections.indexOf(section) + 1).padStart(2, '0')}</div>
+            <div class="desk-body">
+              <span class="desk-kicker">{section}</span>
+              {deskLead ? (
+                <>
+                  <h3 class="desk-title">
+                    <a href={`/article/${deskLead.slug}/`}>{deskLead.title}</a>
+                  </h3>
+                  <p class="desk-dek">{deskLead.dek}</p>
+                </>
+              ) : (
+                <p class="desk-empty">Desk open for first assignment.</p>
+              )}
+            </div>
+            <a href={`/section/${sectionSlug(section)}/`} class="desk-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </article>
+        );
+      })}
     </div>
   </section>
 
-  <!-- Section rails: ABS-CBN pattern -->
-  {sections.slice(0, 4).map((section) => {
-    const sectionStories = stories.filter((s) => s.section === section);
-    const railLead = sectionStories[0];
-    const railRest = sectionStories.slice(1, 3);
-    return (
-      <section key={sectionSlug(section)} class="wrap section-rail" aria-label={section}>
-        <div class="rail-header">
-          <div class="eyebrow"><span></span>{section}</div>
-          <h2 class="rail-title">{section}</h2>
-          <a href={`/section/${sectionSlug(section)}/`} class="rail-view-all">View all →</a>
-        </div>
-        <div class="rail-content">
-          {railLead && (
-            <article class="rail-feature">
-              <div class="rail-feature-copy">
-                <span class="rail-category">{section}</span>
-                <h3 class="rail-feature-title">
-                  <a href={`/article/${railLead.slug}/`}>{railLead.title}</a>
-                </h3>
-                <p class="rail-dek">{railLead.dek}</p>
-                <span class="rail-date">{railLead.date}</span>
-              </div>
-              {railLead.image && <Photo story={railLead} className="rail-feature-photo" />}
-            </article>
-          )}
-          <div class="rail-list">
-            {railRest.map((story, i) => (
-              <StoryCard
-                key={story.slug}
-                story={story}
-                variant="compact"
-                numbered={`0${i + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  })}
+  <VideoSection videos={videos} />
 
-  <!-- Current issue band -->
-  <IssueBand />
-
-  <!-- Newsletter band -->
-  <section class="wrap newsletter-band">
+  <section class="wrap front-newsletter">
     <h3 class="newsletter-heading">Get The Louisian in your inbox.</h3>
     <p class="newsletter-dek">New issues and top stories. No spam.</p>
     <form
@@ -81,12 +95,7 @@ const rest = stories.slice(3);
       method="post"
       class="newsletter-form"
     >
-      <input
-        type="email"
-        name="email"
-        placeholder="Enter email"
-        required
-      />
+      <input type="email" name="email" placeholder="Enter email" required />
       <button type="submit" class="button button-navy">Subscribe</button>
     </form>
     <p class="newsletter-privacy">
@@ -95,159 +104,343 @@ const rest = stories.slice(3);
     </p>
   </section>
 
-  <!-- Video section -->
-  <VideoSection videos={videos} />
-
-  <!-- Section index -->
-  <section class="wrap section-index">
-    <div class="section-heading">
-      <div>
-        <div class="eyebrow"><span></span>THE PAPER'S DESKS</div>
-        <h2>Find your section</h2>
-      </div>
-    </div>
-    <div class="section-list">
-      {sections.map((s, i) => (
-        <a
-          href={`/section/${sectionSlug(s)}/`}
-          class="section-link"
-        >
-          <span class="section-no">0{i + 1}</span>
-          <span>{s}</span>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </a>
-      ))}
-    </div>
-  </section>
-
   <Footer slot="footer" />
 </Layout>
 
 <style>
-  /* Hero package */
-  .hero-package {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
+  /* ======================== Front Page Flag ======================== */
+  .front-flag {
+    border-bottom: 3px double var(--gold);
+    background: var(--navy);
+    color: var(--paper);
+    padding: var(--space-s) 0 var(--space-m);
     margin-bottom: var(--space-xl);
   }
-  .hero-secondary {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-m);
-    padding: var(--space-s) 0;
+  .flag-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    margin-bottom: var(--space-xs);
   }
-
-  /* Section rails */
-  .section-rail {
-    margin-bottom: var(--space-xl);
-    border-bottom: 1px solid var(--line);
-    padding-bottom: var(--space-xl);
+  .flag-crest {
+    width: 56px;
+    height: auto;
+    display: block;
   }
-  .rail-header {
+  .flag-title-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .flag-kicker {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 0;
+    line-height: 1;
+  }
+  .flag-name {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(26px, 4vw, 40px);
+    letter-spacing: 0.35em;
+    color: var(--paper);
+    margin: 2px 0 0;
+    line-height: 1;
+  }
+  .flag-motto {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin: 3px 0 0;
+    line-height: 1;
+  }
+  .flag-date-edition {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: var(--space-m);
-    padding-bottom: var(--space-s);
-    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    margin-top: var(--space-s);
   }
-  .rail-title {
-    font: 600 clamp(24px, 3vw, 32px) / 1.1 var(--font-display);
-    color: var(--navy);
-    margin: 0;
+  .flag-date {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    display: block;
   }
-  .rail-view-all {
-    font-size: 12px;
+  .flag-actions {
+    display: flex;
+    gap: var(--space-s);
+    flex-wrap: wrap;
+  }
+  .flag-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--darkgold);
     text-decoration: none;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gold);
   }
-  .rail-view-all:hover {
+  .flag-btn-issue {
+    color: var(--navy);
+    background: var(--gold);
+  }
+  .flag-btn-issue:hover {
+    background: var(--accent-dark);
+  }
+  .flag-btn-pdf {
+    color: var(--paper);
+    background: transparent;
+  }
+  .flag-btn-pdf:hover {
     color: var(--gold);
   }
-  .rail-content {
+
+  /* ======================== Above the Fold ======================== */
+  .front-above-fold {
     display: grid;
     grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-3xl);
+  }
+  .front-lead-col {
+    position: relative;
+  }
+  .front-lead-card-wrapper .story-link-row--lead .story-image img {
+    min-height: 420px;
+    aspect-ratio: 4 / 3;
+  }
+  .front-lead-card-wrapper .story-link-row--lead .story-link-copy h3 {
+    font: 600 clamp(38px, 5vw, 60px) / 0.98 var(--font-display);
+    margin: 16px 0 14px;
+  }
+  .front-lead-card-wrapper .story-link-row--lead .story-link-copy p {
+    font: 500 16px / 1.7 var(--font-display);
+    max-width: none;
+    margin: 0 0 16px;
+  }
+  .front-sidebar-col {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-m);
   }
-  .rail-feature {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-m);
-    align-items: center;
-    padding: var(--space-m);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
+  .front-secondary-card-wrapper .story-link-row--compact .story-image img {
+    min-height: 200px;
+    aspect-ratio: 1.15 / 1;
   }
-  .rail-feature-copy {
-    max-width: 42ch;
+  .front-secondary-card-wrapper .story-link-row--compact .story-link-copy h3 {
+    font: 600 clamp(18px, 2vw, 22px) / 1.15 var(--font-display);
   }
-  .rail-category {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--darkgold);
-    margin-bottom: var(--space-2xs);
+  .sidebar-issue-band {
+    border: 2px solid var(--gold);
+    padding: 16px;
+    background: var(--paper);
+    text-align: center;
+  }
+  .sidebar-issue-band .cover-frame {
+    border: none;
+    padding: 0;
+    background: transparent;
     display: block;
   }
-  .rail-feature-title {
-    font: 600 clamp(20px, 2.5vw, 24px) / 1.1 var(--font-display);
-    color: var(--navy);
-    margin: 0 0 var(--space-2xs) 0;
+  .sidebar-issue-band .cover-frame strong {
+    font-size: 20px;
   }
-  .rail-dek {
-    font-size: 13px;
-    color: var(--ink-2);
-    line-height: 1.6;
-    margin: 0 0 var(--space-2xs) 0;
+  .sidebar-issue-band .issue-info h2 {
+    font-size: clamp(24px, 3vw, 32px);
+    margin: 10px 0 8px;
   }
-  .rail-date {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    font-weight: 600;
-    color: var(--ink-2);
+  .sidebar-issue-band .issue-info p {
+    font-size: 12px;
+    margin: 0 0 14px;
   }
-  .rail-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-m);
+  .sidebar-issue-band .button--paper {
+    font-size: 9px;
+    padding: 8px 14px;
   }
 
-  /* Newsletter band */
-  .newsletter-band {
+  /* ======================== Inside This Edition ======================== */
+  .front-inside {
+    margin-bottom: var(--space-3xl);
+  }
+  .inside-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-l);
+    padding-bottom: var(--space-s);
+    border-bottom: 1px solid var(--line);
+  }
+  .inside-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--darkgold);
+    display: block;
+  }
+  .inside-kicker span {
+    background: var(--gold);
+  }
+  .inside-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(24px, 3vw, 32px);
+    color: var(--navy);
+    margin: 0;
+    letter-spacing: -0.03em;
+  }
+  .inside-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: var(--space-m);
+  }
+  @media (min-width: 768px) {
+    .inside-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .inside-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .front-above-fold {
+      grid-template-columns: 1.6fr 1fr;
+    }
+  }
+  .inside-desk {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--base);
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+  }
+  .inside-desk:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .desk-number {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    padding: var(--space-2xs) var(--space-s);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .desk-body {
+    padding: var(--space-s);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .desk-kicker {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--darkgold);
+    margin: 0 0 var(--space-2xs);
+    display: block;
+  }
+  .desk-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    margin: 0 0 var(--space-xs);
+    line-height: 1.25;
+  }
+  .desk-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .desk-title a:hover {
+    color: var(--ink-3);
+  }
+  .desk-dek {
+    font-size: 11px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    margin: 0;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .desk-empty {
+    font-size: 11px;
+    color: var(--ink-2);
+    margin: 0;
+    font-style: italic;
+  }
+  .desk-arrow {
+    margin-left: auto;
+    align-self: flex-end;
+    padding: var(--space-2xs) var(--space-s);
+    color: var(--ink);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .desk-arrow:hover {
+    color: var(--ink-3);
+  }
+  .desk-arrow svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* ======================== Newsletter ======================== */
+  .front-newsletter {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     padding: var(--space-xl) var(--space-m);
-    margin-bottom: var(--space-xl);
     text-align: center;
+    margin-bottom: var(--space-3xl);
   }
   .newsletter-heading {
     font-family: var(--font-display);
     font-weight: 700;
     font-size: clamp(20px, 2.5vw, 24px);
     color: var(--navy);
-    margin: 0 0 var(--space-s) 0;
+    margin: 0 0 var(--space-s);
   }
   .newsletter-dek {
     color: var(--ink-2);
     font-size: 14px;
     line-height: 1.6;
-    margin: 0 0 var(--space-m) 0;
+    margin: 0 0 var(--space-m);
     max-width: 42ch;
+    margin-left: auto;
+    margin-right: auto;
   }
   .newsletter-form {
     display: flex;
     gap: var(--space-s);
     max-width: 400px;
-    margin: 0 auto;
+    margin: 0 auto var(--space-s);
   }
   .newsletter-form input[type="email"] {
     flex: 1;
@@ -260,35 +453,208 @@ const rest = stories.slice(3);
   .newsletter-privacy {
     font-size: 12px;
     color: var(--ink-2);
-    margin-top: var(--space-s);
+    margin: 0;
   }
 
-  /* Responsive */
-  @media (min-width: 901px) {
-    .hero-package {
-      grid-template-columns: 2fr 1fr;
-    }
-    .hero-secondary {
-      grid-template-columns: 1fr 1fr;
-    }
-    .rail-content {
-      grid-template-columns: 1fr 1fr;
-    }
-    .rail-list {
-      grid-template-columns: 1fr 1fr;
-    }
+  /* ======================== Current Issue + Front-page Package ======================== */
+  .edition-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: 10px 0;
+    margin-bottom: clamp(24px, 4vw, 48px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
-  @media (max-width: 900px) {
-    .rail-feature {
+  .edition-meta {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .edition-meta span {
+    margin-right: 10px;
+    color: var(--darkgold);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .edition-meta i {
+    padding: 0 5px;
+    color: var(--darkgold);
+    font-style: normal;
+  }
+  .edition-actions {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.5vw, 32px);
+  }
+  .edition-actions a {
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 4px;
+    text-transform: uppercase;
+  }
+  .edition-actions a:first-child span {
+    margin-left: 4px;
+    color: var(--darkgold);
+    font-size: 15px;
+  }
+  .edition-actions a:hover { color: var(--darkgold); }
+
+  .front-above-fold {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.8fr);
+    gap: clamp(32px, 5vw, 76px);
+    align-items: start;
+    margin-bottom: var(--space-3xl);
+  }
+  .front-lead-col { min-width: 0; }
+  .front-lead-card-wrapper .story-link-row--lead .story-link-copy {
+    margin: 0;
+    padding: 22px 0 0;
+    border-top: 2px solid var(--navy);
+    border-bottom: 0;
+    background: transparent;
+  }
+  .front-lead-card-wrapper .story-link-row--lead .story-link-copy h3 {
+    max-width: 17ch;
+    margin: 12px 0 18px;
+    font-size: clamp(40px, 5.2vw, 72px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+  .front-lead-card-wrapper .story-link-row--lead .story-link-copy p {
+    max-width: 48ch;
+    margin: 0;
+    font: 500 16px / 1.7 var(--font-ui);
+    color: var(--ink-2);
+  }
+  .front-headline-rail {
+    border-top: 3px double var(--navy);
+  }
+  .rail-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0 10px;
+  }
+  .rail-kicker {
+    color: var(--darkgold);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .rail-heading h2 {
+    margin: 0;
+    color: var(--navy);
+    font: 700 clamp(24px, 2.4vw, 32px) / 1 var(--font-display);
+    letter-spacing: -0.035em;
+  }
+  .front-headline-item {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 8px;
+    padding: 15px 0 17px;
+    border-top: 1px solid var(--line);
+  }
+  .headline-number {
+    padding-top: 2px;
+    color: var(--darkgold);
+    font: 700 13px / 1 var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+  .headline-meta {
+    margin: 0 0 5px;
+    color: var(--ink-2);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+  .headline-meta span { color: var(--darkgold); }
+  .headline-copy h3 {
+    margin: 0;
+    color: var(--navy);
+    font: 600 clamp(18px, 1.65vw, 23px) / 1.15 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .headline-copy h3 a {
+    color: inherit;
+    text-decoration: none;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+  }
+  .headline-copy h3 a:hover {
+    color: var(--darkgold);
+    text-decoration: underline;
+  }
+  @media (max-width: 1023px) {
+    .front-above-fold { grid-template-columns: 1fr; }
+    .front-headline-rail {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+    .rail-heading { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .edition-strip { align-items: flex-start; flex-direction: column; gap: 9px; }
+    .edition-actions { justify-content: space-between; width: 100%; gap: 12px; }
+    .edition-actions a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 9px;
+    }
+    .front-above-fold { gap: 28px; }
+    .front-lead-card-wrapper .story-link-row--lead .story-link-copy { padding-top: 17px; }
+    .front-lead-card-wrapper .story-link-row--lead .story-link-copy h3 {
+      font-size: clamp(38px, 11vw, 52px);
+    }
+    .front-headline-rail { display: block; }
+  }
+
+  /* ======================== Above the Fold Responsive ======================== */
+  @media (max-width: 1023px) {
+    .front-above-fold {
       grid-template-columns: 1fr;
     }
-    .rail-list {
-      grid-template-columns: 1fr;
+    .front-lead-card .story-link-row--lead .story-image img {
+      min-height: 320px;
     }
   }
   @media (max-width: 640px) {
-    .hero-secondary {
-      grid-template-columns: 1fr;
+    .front-flag {
+      text-align: center;
+    }
+    .flag-brand {
+      flex-direction: column;
+      text-align: center;
+    }
+    .flag-date-edition {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .flag-actions {
+      justify-content: center;
+    }
+    .inside-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .inside-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   }
 </style>

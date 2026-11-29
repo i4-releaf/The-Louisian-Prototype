@@ -4,7 +4,7 @@ import Masthead from '../../components/Masthead.astro';
 import Footer from '../../components/Footer.astro';
 import Photo from '../../components/Photo.astro';
 import { stories } from '../../data/stories';
-import { sectionSlug } from '../../data/sections';
+import { sections, sectionSlug } from '../../data/sections';
 
 export function getStaticPaths() {
   return stories.map((story) => ({
@@ -19,6 +19,9 @@ if (!item) {
   return Astro.redirect('/404/');
 }
 
+const sectionPeers = stories.filter((s) => s.section === item.section && s.slug !== item.slug);
+const related = sectionPeers.slice(0, 2);
+
 const bodyParagraphs = [
   'This article layout is designed for reading. The text here is a replaceable sample paragraph and makes no factual claim about a real event, person or publication achievement.',
   'Use this space for a carefully edited story, with clear attribution and context. Keep paragraphs comfortable to read and link to relevant sources where appropriate. This area can also accommodate a pull quote, source note or embedded media when the final story calls for it.',
@@ -30,6 +33,12 @@ const sectionBreaks = [
     text: 'Remove this placeholder note and replace all sample copy before publishing. The page uses a restrained measure, clear section breaks and a simple return path to the relevant archive.',
   },
 ];
+
+const shareUrl = `https://thelouisian.netlify.app/article/${item.slug}/`;
+const shareText = encodeURIComponent(`${item.title} — The Louisian`);
+
+const sectionDisplay = item.section.charAt(0).toUpperCase() + item.section.slice(1);
+
 ---
 
 <Layout
@@ -40,40 +49,128 @@ const sectionBreaks = [
 
   <main class="wrap article-page">
     <article class="article-wrap">
-      <div class="article-top">
-        <div class="eyebrow"><span></span>{item.section} · SAMPLE STORY</div>
-        <span class="story-status">{item.date}</span>
-      </div>
-      <h1>{item.title}</h1>
-      <p class="article-dek">{item.dek}</p>
-      <p class="placeholder-disclaimer">
-        EDITORIAL PLACEHOLDER — This sample page is not actual reporting.
-        Replace the headline, copy, byline, dates and photography with
-        verified publication material before launch.
-      </p>
-      {item.image && (
-        <figure class="article-figure">
-          <img src={item.image} alt="Illustrative placeholder for a future Louisian article" />
-          <figcaption>Illustrative placeholder image. Replace with an approved publication photograph and caption.</figcaption>
-        </figure>
-      )}
-      <div class="article-body">
-        <p class="dropcap">{bodyParagraphs[0]}</p>
-        {bodyParagraphs.slice(1).map((p, i) => (
-          <p key={i}>{p}</p>
-        ))}
-        {sectionBreaks.map((sb, i) => (
-          <>
-            <h2 key={i}>{sb.heading}</h2>
-            <p>{sb.text}</p>
-          </>
-        ))}
-        <a href={`/section/${sectionSlug(item.section)}/`} class="text-link">
-          Back to {item.section}
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </a>
+      <div class="article-grid">
+        <div class="article-main">
+          <div class="article-top">
+            <div class="eyebrow"><span></span>{item.section} · SAMPLE STORY</div>
+            <span class="story-status">{item.date}</span>
+          </div>
+          <h1>{item.title}</h1>
+          <p class="article-dek">{item.dek}</p>
+          <p class="placeholder-disclaimer">
+            EDITORIAL PLACEHOLDER — This sample page is not actual reporting.
+            Replace the headline, copy, byline, dates and photography with
+            verified publication material before launch.
+          </p>
+          {item.image && (
+            <figure class="article-figure">
+              <img src={item.image} alt="Illustrative placeholder for a future Louisian article" />
+              <figcaption>Illustrative placeholder image. Replace with an approved publication photograph and caption.</figcaption>
+            </figure>
+          )}
+          <div class="article-body">
+            <div class="reading-progress">
+              <span class="progress-label">Reading progress</span>
+              <div class="progress-track">
+                <div class="progress-bar" id="progress-bar"></div>
+              </div>
+              <span class="progress-pct" id="progress-pct">0%</span>
+            </div>
+            <p class="dropcap">{bodyParagraphs[0]}</p>
+            {bodyParagraphs.slice(1).map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+            {sectionBreaks.map((sb, i) => (
+              <>
+                <h2 key={i}>{sb.heading}</h2>
+                <p>{sb.text}</p>
+              </>
+            ))}
+            <a href={`/section/${sectionSlug(item.section)}/`} class="text-link">
+              Back to {item.section}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <aside class="article-rail">
+          <div class="rail-back">
+            <a href={`/section/${sectionSlug(item.section)}/`} class="rail-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+              Back to {sectionDisplay}
+            </a>
+          </div>
+
+          <div class="rail-share">
+            <span class="rail-kicker">Share this story</span>
+            <div class="share-buttons">
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="share-btn share-facebook"
+                aria-label="Share on Facebook"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                </svg>
+                Facebook
+              </a>
+              <a
+                href={`fb-messenger://share?link=${encodeURIComponent(shareUrl)}&app_id=123456789`}
+                class="share-btn share-messenger"
+                aria-label="Share on Messenger"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 2L11 13l-4-4L2 2l10 14 10-14z" />
+                  <path d="M2 12l10 14 10-14z" />
+                </svg>
+                Messenger
+              </a>
+              <button class="share-btn share-copy" aria-label="Copy link" data-url={shareUrl}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                Copy link
+              </button>
+            </div>
+          </div>
+
+          {related.length > 0 && (
+            <div class="rail-related">
+              <span class="rail-kicker">More from {sectionDisplay}</span>
+              {related.map((s) => (
+                <div key={s.slug} class="related-item">
+                  <div class="related-index">{sections.indexOf(s.section) + 1}</div>
+                  <div class="related-copy">
+                    <h4 class="related-title"><a href={`/article/${s.slug}/`}>{s.title}</a></h4>
+                    <p class="related-dek">{s.dek}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div class="rail-newsletter">
+            <span class="rail-kicker">Get The Louisian in your inbox.</span>
+            <form
+              action="https://buttondown.com/api/emails/embed-subscribe/thelouisianprototype"
+              method="post"
+              class="rail-newsletter-form"
+            >
+              <input type="email" name="email" placeholder="Enter email" required />
+              <button type="submit" class="button button-navy">Subscribe</button>
+            </form>
+            <p class="rail-newsletter-note">
+              New issues and top stories. No spam.
+            </p>
+          </div>
+        </aside>
       </div>
     </article>
   </main>
@@ -170,4 +267,267 @@ const sectionBreaks = [
   .text-link:hover {
     color: var(--navy);
   }
+
+  /* ======================== Article Grid (two-column reading) ======================== */
+  .article-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+  @media (min-width: 1024px) {
+    .article-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-3xl);
+    }
+    .article-rail {
+      position: sticky;
+      top: var(--space-xl);
+      align-self: start;
+    }
+  }
+
+  /* ======================== Reading Progress ======================== */
+  .reading-progress {
+    margin: var(--space-m) 0 var(--space-xl);
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-s);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--surface);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--gold);
+    width: 0%;
+    border-radius: 2px;
+    transition: width 0.1s linear;
+  }
+  .progress-pct {
+    min-width: 28px;
+    text-align: right;
+    color: var(--ink);
+  }
+
+  /* ======================== Article Rail ======================== */
+  .article-rail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+  .rail-back .rail-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--darkgold);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .rail-back .rail-link:hover {
+    color: var(--navy);
+  }
+  .rail-back .rail-link svg {
+    width: 14px;
+    height: 14px;
+  }
+  .rail-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--darkgold);
+    margin: 0 0 var(--space-s);
+    display: block;
+  }
+  .rail-share {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+  .share-buttons {
+    display: flex;
+    gap: var(--space-s);
+  }
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--space-2xs) var(--space-s);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .share-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  .share-facebook {
+    color: #FFFDF8;
+    background: #1877F2;
+  }
+  .share-facebook:hover {
+    background: #166fe5;
+  }
+  .share-messenger {
+    color: #FFFDF8;
+    background: #0084FF;
+  }
+  .share-messenger:hover {
+    background: #0077e6;
+  }
+  .share-copy {
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .share-copy:hover {
+    border-color: var(--gold);
+    color: var(--ink-3);
+  }
+
+  .rail-related {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+  .related-item {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: var(--space-s);
+    align-items: start;
+    padding-bottom: var(--space-m);
+    border-bottom: 1px solid var(--line);
+  }
+  .related-index {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .related-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--navy);
+    margin: 0 0 var(--space-xs);
+    line-height: 1.25;
+  }
+  .related-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .related-title a:hover {
+    color: var(--ink-3);
+  }
+  .related-dek {
+    font-size: 11px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .rail-newsletter {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: var(--space-m);
+  }
+  .rail-newsletter-form {
+    display: flex;
+    gap: var(--space-s);
+    margin-bottom: var(--space-xs);
+  }
+  .rail-newsletter-form input[type="email"] {
+    flex: 1;
+    padding: var(--space-2xs) var(--space-s);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 12px;
+  }
+  .rail-newsletter-form button {
+    padding: var(--space-2xs) var(--space-s);
+    font-size: 11px;
+  }
+  .rail-newsletter-note {
+    font-size: 10px;
+    color: var(--ink-2);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ======================== Mobile: sticky bottom share bar ======================== */
+  .article-mobile-bar {
+    display: none;
+    position: sticky;
+    bottom: 0;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: var(--space-s) var(--space-m);
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  @media (max-width: 1023px) {
+    .article-mobile-bar {
+      display: block;
+    }
+    .article-mobile-bar .share-buttons {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
 </style>
+
+<script>
+  (function () {
+    const bar = document.getElementById('progress-bar');
+    const pct = document.getElementById('progress-pct');
+    const articleBody = document.querySelector('.article-body');
+    if (!bar || !pct || !articleBody) return;
+
+    function updateProgress() {
+      const rect = articleBody.getBoundingClientRect();
+      const top = rect.top;
+      const bottom = rect.bottom;
+      const height = bottom - top;
+      const windowHeight = window.innerHeight;
+      const scrolled = windowHeight - top;
+      const total = height + windowHeight;
+      let progress = Math.max(0, Math.min(100, (scrolled / total) * 100));
+      bar.style.width = progress + '%';
+      pct.textContent = Math.round(progress) + '%';
+    }
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    const copyBtn = document.querySelector('.share-copy');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const url = copyBtn.getAttribute('data-url');
+        navigator.clipboard.writeText(url).then(() => {
+          const original = copyBtn.innerHTML;
+          copyBtn.innerHTML = 'Copied!';
+          setTimeout(() => { copyBtn.innerHTML = original; }, 1500);
+        });
+      });
+    }
+  })();
+</script>
