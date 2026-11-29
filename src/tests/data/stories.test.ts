@@ -4,7 +4,7 @@ import { sections } from '../../data/sections';
 
 describe('stories', () => {
   it('exports stories', () => {
-    expect(stories).toHaveLength(9);
+    expect(stories).toHaveLength(22);
   });
 
   it('every story has required fields', () => {
