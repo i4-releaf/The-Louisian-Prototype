@@ -16,12 +16,16 @@ describe('Homepage', () => {
     expect(astro).toContain('Footer');
   });
 
-  it('has front-stage section', () => {
-    expect(astro).toContain('front-stage');
+  it('has hero package section', () => {
+    expect(astro).toContain('hero-package');
   });
 
-  it('has dispatch section', () => {
-    expect(astro).toContain('dispatch');
+  it('has section rail sections', () => {
+    expect(astro).toContain('section-rail');
+  });
+
+  it('has newsletter band', () => {
+    expect(astro).toContain('newsletter-band');
   });
 
   it('has issue band', () => {

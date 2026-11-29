@@ -1,0 +1,104 @@
+---
+interface Props {
+  stories?: Array<{
+    title: string;
+    slug: string;
+    section: string;
+  }>;
+}
+
+const { stories = [] } = Astro.props;
+---
+
+<div class="breaking-ticker">
+  <div class="ticker-label">BREAKING NEWS</div>
+  <div class="ticker-marquee">
+    <div class="ticker-content">
+      {stories.map((s) => (
+        <a href={`/section/${s.section.toLowerCase().replace(/[^a-z]+/g, '-')}/${s.slug}/`} class="ticker-item">
+          {s.title}
+        </a>
+      ))}
+      {stories.map((s) => (
+        <a href={`/section/${s.section.toLowerCase().replace(/[^a-z]+/g, '-')}/${s.slug}/`} class="ticker-item">
+          {s.title}
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .breaking-ticker {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    overflow: hidden;
+    height: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .ticker-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 var(--space-s);
+    height: 32px;
+    background: var(--gold);
+    color: var(--navy);
+    flex-shrink: 0;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+  }
+  .ticker-marquee {
+    display: flex;
+    align-items: center;
+    height: 32px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-content {
+    display: flex;
+    align-items: center;
+    animation: ticker-scroll 20s linear infinite;
+    height: 32px;
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    color: var(--paper);
+    text-decoration: none;
+    padding: 0 var(--space-m);
+    height: 32px;
+    border-right: 1px solid rgba(251, 191, 36, 0.3);
+  }
+  .ticker-item:hover {
+    color: var(--gold);
+    text-decoration: underline;
+  }
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-content {
+      animation: none;
+      transform: none;
+    }
+    .breaking-ticker {
+      overflow: auto;
+      height: auto;
+      min-height: 32px;
+      padding: var(--space-2xs) var(--space-s);
+    }
+    .ticker-marquee {
+      overflow: visible;
+    }
+    .ticker-item {
+      display: inline-block;
+      margin-bottom: var(--space-2xs);
+    }
+  }
+</style>
