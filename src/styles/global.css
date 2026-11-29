@@ -45,10 +45,11 @@
   --border: 1px solid var(--line);
   --shadow: none;        /* none — depth from image layering */
 
-  /* MOTION — slow fades, 500-700ms */
+  /* MOTION — emil-design-eng custom easing curves */
   --dur-fast: 120ms;     --dur: 220ms; --dur-slow: 600ms;
-  --ease:     cubic-bezier(0.2, 0, 0, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* strong ease-out for UI */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* strong ease-in-out for on-screen movement */
+  --ease: cubic-bezier(0.2, 0, 0, 1);                /* hover / color change */
 
   /* LAYOUT */
   --max-width: 1280px;
@@ -60,7 +61,11 @@
    Base
    ========================================================================== */
 
-html { color-scheme: light; }
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
 
 body {
   font-family: var(--font-ui);
@@ -70,9 +75,72 @@ body {
   line-height: 1.6;
 }
 
+input, textarea, select {
+  font-size: 16px;
+}
+
+button, a, [role="button"] {
+  touch-action: manipulation;
+}
+
+button, [role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 /* Links — single accent, under 10% of surface */
 a { color: var(--accent); text-decoration: underline; }
 a:hover { color: var(--accent-dark); }
+
+/* ==========================================================================
+   Hover gating (mobile-native: hover only on fine pointers)
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  /* Hover styles that need fine pointer gating live here */
+  .nav-section a:hover {
+    color: var(--accent);
+  }
+  .nav-section a.active {
+    color: var(--accent);
+  }
+  .card:hover {
+    border-color: var(--accent);
+  }
+  .card-title a:hover {
+    color: var(--ink-3);
+  }
+  .hero-title a:hover {
+    color: var(--ink-3);
+  }
+  .issue-link:hover {
+    color: var(--accent);
+  }
+  .text-link:hover {
+    color: var(--darkgold);
+  }
+  .button--navy:hover {
+    background: var(--ink-2);
+  }
+  .button--paper:hover {
+    background: var(--surface);
+  }
+  .footer-links a:hover {
+    color: var(--accent);
+  }
+  .section-link:hover {
+    color: var(--darkgold);
+  }
+  .all-sections-link:hover {
+    color: var(--darkgold);
+  }
+  .story-link-copy h3 a:hover {
+    color: var(--darkgold);
+  }
+  .story-arrow:hover {
+    color: var(--darkgold);
+  }
+}
 
 /* ==========================================================================
    Typography
