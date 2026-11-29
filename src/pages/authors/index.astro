@@ -1,0 +1,122 @@
+---
+import Layout from '../../components/Layout.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const allAuthors = await getCollection('authors');
+  return allAuthors.map((author) => ({
+    params: { slug: author.id },
+  }));
+}
+
+const allAuthors = await getCollection('authors');
+const activeAuthors = allAuthors.filter((a) => a.data.active !== false);
+const boardAuthors = allAuthors.filter((a) => a.data.boardGroup);
+---
+
+<Layout title="Authors — The Louisian" description="Byline archive of The Louisian staff writers and editors.">
+  <Masthead />
+
+  <main class="wrap inner-page authors-index">
+    <div class="eyebrow"><span></span>THE LOUISIAN · STAFF</div>
+    <h1>Authors</h1>
+    <p>Byline archives for all published writers and editors.</p>
+
+    <section class="board-group">
+      <h2>Editorial Board</h2>
+      <div class="board-list">
+        {boardAuthors.map((author) => (
+          <article class="board-item">
+            <h3><a href={`/authors/${author.id}/`}>{author.data.name}</a></h3>
+            <span class="role">{author.data.role}</span>
+            <span class="group">{author.data.boardGroup}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="board-group">
+      <h2>Staff Writers</h2>
+      <div class="board-list">
+        {activeAuthors.filter((a) => !a.data.boardGroup).map((author) => (
+          <article class="board-item">
+            <h3><a href={`/authors/${author.id}/`}>{author.data.name}</a></h3>
+            <span class="role">{author.data.role}</span>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  .authors-index {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-m);
+  }
+  .authors-index h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 5vw, 60px);
+    color: var(--navy);
+    margin: 0 0 var(--space-m);
+    letter-spacing: -0.04em;
+  }
+  .authors-index p {
+    color: var(--ink-2);
+    max-width: 68ch;
+    margin-bottom: var(--space-xl);
+  }
+  .board-group {
+    margin-bottom: var(--space-xl);
+  }
+  .board-group h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-2);
+    color: var(--navy);
+    margin: 0 0 var(--space-m);
+  }
+  .board-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-m);
+  }
+  .board-item {
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-m);
+    background: var(--base);
+  }
+  .board-item h3 {
+    font-family: var(--font-display);
+    font-size: var(--step-0);
+    color: var(--ink);
+    margin: 0 0 var(--space-xs);
+  }
+  .board-item h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .board-item h3 a:hover {
+    color: var(--ink-3);
+  }
+  .board-item .role {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--ink-2);
+    margin-bottom: var(--space-xs);
+  }
+  .board-item .group {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--darkgold);
+  }
+</style>

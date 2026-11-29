@@ -10,17 +10,17 @@ interface Props {
 }
 
 const { issue } = Astro.props;
-const base = '/The-Louisian-Prototype';
 ---
 
 <section class="issue-band">
   <div class="wrap issue-content">
     <div class="issue-cover">
-      <div class="cover-frame">
-        <span>THE LOUISIAN</span>
-        <strong>ISSUE<br />NO. 01</strong>
-        <small>PLACEHOLDER COVER</small>
-      </div>
+      <img
+        src="https://picsum.photos/seed/louisian-issue-cover/1200/1600"
+        alt="Current issue cover — Volume 04, No. 1"
+        class="issue-cover-img"
+      />
+      <div class="issue-number-badge">NO. 01</div>
     </div>
     <div class="issue-info">
       <div class="eyebrow">
@@ -31,7 +31,7 @@ const base = '/The-Louisian-Prototype';
       <p>
         Issue details and cover artwork are placeholders pending publication materials.
       </p>
-      <a href={`${base}/issue/`} class="button button-paper">
+      <a href="/issue/" class="button button-paper">
         Explore the issue
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M5 12h14M12 5l7 7-7 7" />
@@ -54,6 +54,18 @@ const base = '/The-Louisian-Prototype';
   }
   .issue-cover {
     position: relative;
+  }
+  .issue-number-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font: 700 14px / 1 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    background: var(--paper);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
   }
   .cover-frame {
     border: 2px solid var(--gold);

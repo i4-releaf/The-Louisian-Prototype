@@ -1,0 +1,42 @@
+---
+import Layout from '../../components/Layout.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout title="Thank You — The Louisian" description="Thank you for contacting The Louisian.">
+  <Masthead />
+
+  <main class="wrap inner-page contact-thanks">
+    <div class="eyebrow"><span></span>THE LOUISIAN · CONTACT</div>
+    <h1>Thank You</h1>
+    <p>Your message has been sent to The Louisian editorial board.</p>
+    <p>We review all submissions and will reply within 5 school days where a response is requested.</p>
+    <a href="/" class="button button-navy">Return to front page</a>
+  </main>
+
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  .contact-thanks {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-m);
+    text-align: center;
+  }
+  .contact-thanks h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 5vw, 60px);
+    color: var(--navy);
+    margin: 0 0 var(--space-m);
+    letter-spacing: -0.04em;
+  }
+  .contact-thanks p {
+    color: var(--ink-2);
+    max-width: 68ch;
+    margin: 0 auto var(--space-xl);
+    line-height: 1.75;
+  }
+</style>

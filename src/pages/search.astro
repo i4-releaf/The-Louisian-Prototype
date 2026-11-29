@@ -2,18 +2,6 @@
 import Layout from '../components/Layout.astro';
 import Masthead from '../components/Masthead.astro';
 import Footer from '../components/Footer.astro';
-import StoryCard from '../components/StoryCard.astro';
-import { stories } from '../data/stories';
-
-const { q } = Astro.url.searchParams;
-const results = q
-  ? stories.filter(
-      (s) =>
-        `${s.title} ${s.section} ${s.dek}`.toLowerCase().includes(
-          q.toLowerCase(),
-        ),
-    )
-  : [];
 ---
 
 <Layout title="Search — The Louisian" description="Search The Louisian student publication.">
@@ -21,35 +9,8 @@ const results = q
 
   <main class="wrap inner-page">
     <div class="eyebrow"><span></span>SEARCH THE PUBLICATION</div>
-    <h1>Search results</h1>
-    <form class="search-form" action="/search/" method="GET">
-      <label htmlFor="site-search">Search The Louisian</label>
-      <input id="site-search" name="q" type="search" placeholder="Search stories and sections" defaultValue={q || undefined} />
-      <button type="submit" class="button button-navy">Search</button>
-    </form>
-    <p class="lead-paragraph">
-      {q ? (
-        <>
-          Showing sample matches for “{q}”
-        </>
-      ) : (
-        'Enter a query using the search control in the masthead.'
-      )}
-    </p>
-    {q && (
-      <div class="search-results-list">
-        {results.length ? (
-          results.map((story, i) => (
-            <StoryCard key={story.slug} story={story} numbered={`0${i + 1}`} />
-          ))
-        ) : (
-          <p>
-            No matching sample stories. Try a section name such as News or
-            Features.
-          </p>
-        )}
-      </div>
-    )}
+    <h1>Search</h1>
+    <div id="search"></div>
   </main>
 
   <Footer slot="footer" />
@@ -59,36 +20,43 @@ const results = q
   .inner-page {
     padding-bottom: var(--space-xl);
   }
-  .search-results-list {
-    max-width: 850px;
-    margin-top: 30px;
+  .inner-page h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 5vw, 60px);
+    color: var(--navy);
+    margin: 0 0 var(--space-m);
+    letter-spacing: -0.04em;
   }
-  .search-results-list .story-link-row {
-    padding: 20px 0;
+
+  /* Pagefind UI overrides */
+  .pagefind-ui__body {
+    font-family: var(--font-ui);
   }
-  .search-results-list .story-link-copy h3 {
-    font-size: 23px;
+  .pagefind-ui__page-title,
+  .pagefind-ui__result-title {
+    font-family: var(--font-display);
+    color: var(--navy);
   }
-  .search-results-list .story-link-copy p {
-    font-size: 11px;
-  }
-  .search-form {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    max-width: 400px;
-    margin-bottom: var(--space-xl);
-  }
-  .search-form label {
-    font-size: 11px;
+  .pagefind-ui__page-subtitle,
+  .pagefind-ui__result-url {
     color: var(--ink-2);
   }
-  .search-form input {
-    flex: 1;
-    padding: 8px;
+  .pagefind-ui__search-input {
+    font-family: var(--font-ui);
     border: 1px solid var(--ink);
     border-radius: var(--radius-sm);
-    font-family: inherit;
-    font-size: 14px;
+  }
+  .pagefind-ui__result {
+    border-bottom: var(--border);
+    padding: var(--space-m) 0;
+  }
+  .pagefind-ui__empty-state,
+  .pagefind-ui__no-results {
+    color: var(--ink-2);
   }
 </style>
+
+<!-- Pagefind UI -->
+<link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+<script is:inline src="/js/search.js"></script>

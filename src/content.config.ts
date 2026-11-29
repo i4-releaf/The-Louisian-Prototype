@@ -1,4 +1,5 @@
 import { defineCollection, z } from "astro:content";
+import { glob } from "astro/loaders";
 
 const SECTIONS = [
   "news",
@@ -12,7 +13,7 @@ const SECTIONS = [
 ] as const;
 
 const articles = defineCollection({
-  loader: "**/*.md",
+  loader: glob({ pattern: "**/*.md", base: "./src/content/articles" }),
   schema: ({ image }) =>
     z.object({
       title: z.string().min(8).max(140),
@@ -92,7 +93,7 @@ const articles = defineCollection({
 });
 
 const issues = defineCollection({
-  loader: "**/index.md",
+  loader: glob({ pattern: "**/index.md", base: "./src/content/issues" }),
   schema: ({ image }) =>
     z.object({
     volume: z.number().int().min(1).max(200),
@@ -121,7 +122,7 @@ const issues = defineCollection({
 });
 
 const authors = defineCollection({
-  loader: "**/*.md",
+  loader: glob({ pattern: "**/*.md", base: "./src/content/authors" }),
   schema: z.object({
     name: z.string().min(3).max(80),
     role: z.string().min(3).max(80),
@@ -134,7 +135,7 @@ const authors = defineCollection({
 });
 
 const pages = defineCollection({
-  loader: "**/*.md",
+  loader: glob({ pattern: "**/*.md", base: "./src/content/pages" }),
   schema: z.object({
     title: z.string().min(3).max(120),
     description: z.string().max(200).optional(),
@@ -142,5 +143,14 @@ const pages = defineCollection({
   }),
 });
 
-export type { Articles, Authors, Issues, Pages };
+export default {
+  collections: {
+    articles,
+    issues,
+    authors,
+    pages,
+  },
+};
+
 export { articles, issues, authors, pages };
+export type { Articles, Authors, Issues, Pages };

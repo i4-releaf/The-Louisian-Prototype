@@ -1,0 +1,118 @@
+---
+import Layout from '../../components/Layout.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const allAuthors = await getCollection('authors');
+  return allAuthors.map((author) => ({
+    params: { slug: author.id },
+  }));
+}
+
+const { slug } = Astro.params;
+const author = (await getCollection('authors')).find((a) => a.id === slug);
+
+if (!author) {
+  return Astro.redirect('/404/');
+}
+
+const allArticles = await getCollection('articles');
+const authorArticles = allArticles
+  .filter((a) => a.data.authors.includes(slug) && !a.data.draft)
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
+---
+
+<Layout title={`${author.data.name} — The Louisian`} description={`Byline archive for ${author.data.name}.`}>
+  <Masthead />
+
+  <main class="wrap inner-page author-archive">
+    <div class="eyebrow"><span></span>THE LOUISIAN · BYLINE</div>
+    <h1>{author.data.name}</h1>
+    <span class="author-role">{author.data.role}</span>
+    <p>{author.data.bio || 'No bio available.'}</p>
+
+    <section class="article-list">
+      <h2>Published Stories ({authorArticles.length})</h2>
+      {authorArticles.length > 0 ? (
+        <ul class="story-list">
+          {authorArticles.map((a) => (
+            <li class="story-item">
+              <a href={`/article/${a.slug}/`}>{a.data.title}</a>
+              <span class="story-date">{new Date(a.data.publishedAt).toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="story-empty">No published stories yet.</p>
+      )}
+    </section>
+  </main>
+
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  .author-archive {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-m);
+  }
+  .author-archive h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 5vw, 60px);
+    color: var(--navy);
+    margin: 0 0 var(--space-xs);
+    letter-spacing: -0.04em;
+  }
+  .author-role {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: var(--step-0);
+    color: var(--ink-3);
+    display: block;
+    margin-bottom: var(--space-s);
+  }
+  .author-archive p {
+    color: var(--ink-2);
+    max-width: 68ch;
+    margin-bottom: var(--space-xl);
+  }
+  .article-list h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-2);
+    color: var(--navy);
+    margin: 0 0 var(--space-m);
+  }
+  .story-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .story-item {
+    border-bottom: var(--border);
+    padding: var(--space-s) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .story-item a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .story-item a:hover {
+    color: var(--ink-3);
+  }
+  .story-date {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+  .story-empty {
+    color: var(--ink-2);
+    font-style: italic;
+  }
+</style>

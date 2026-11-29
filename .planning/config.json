@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "project": "the-louisian",
+  "agent_skills": {
+    "gsd-executor": [
+      "superpowers:test-driven-development",
+      "superpowers:verification-before-completion"
+    ],
+    "gsd-debugger": [
+      "superpowers:systematic-debugging"
+    ]
+  },
+  "build": {
+    "command": "npm run build",
+    "test": "npm test",
+    "preview": "npm run build && serve dist -l 4321"
+  },
+  "constraints": {
+    "no_dev": "npm run dev triggers Netlify Edge Functions Deno error",
+    "no_preview": "@astrojs/netlify adapter does not support preview",
+    "no_gh_cli": "gh CLI not installed"
+  },
+  "deploy": {
+    "provider": "github-pages",
+    "workflow": ".github/workflows/deploy.yml",
+    "base_path": "/The-Louisian-Prototype/"
+  }
+}

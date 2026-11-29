@@ -16,6 +16,18 @@ const { story, numbered, variant = 'standard' } = Astro.props;
 const sectionSlug = (name: string) =>
   name.toLowerCase().replace(/[^a-z]+/g, '-');
 const base = '/The-Louisian-Prototype';
+
+const sectionColorMap: Record<string, string> = {
+  news: 'var(--section-news)',
+  feature: 'var(--section-feature)',
+  sports: 'var(--section-sports)',
+  'sci-tech': 'var(--section-sci-tech)',
+  editorial: 'var(--section-editorial)',
+  column: 'var(--section-column)',
+  cartoon: 'var(--section-cartoon)',
+  multimedia: 'var(--section-multimedia)',
+};
+const sectionColor = sectionColorMap[story.section.toLowerCase()] || 'var(--ink-3)';
 ---
 
 <article
@@ -23,7 +35,7 @@ const base = '/The-Louisian-Prototype';
 >
   <div class="story-link-index">{numbered || story.section}</div>
   <div class="story-link-copy">
-    <div class="eyebrow">
+    <div class="eyebrow" style={{ color: sectionColor }}>
       <span></span>
       {story.section}
     </div>

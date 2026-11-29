@@ -9,14 +9,13 @@ export type Story = {
   image?: string;
 };
 
-const base = '/The-Louisian-Prototype';
-
 export const stories: Story[] = [
   {
     title: 'A campus in conversation',
     section: 'News',
     date: 'PLACEHOLDER • 4 MIN READ',
     slug: 'campus-in-conversation',
+    image: 'https://picsum.photos/seed/campus-in-conversation/800/600',
     dek:
       'A sample stand-in for a reported story about the questions shaping campus life.',
   },
@@ -25,6 +24,7 @@ export const stories: Story[] = [
     section: 'Features',
     date: 'PLACEHOLDER • 6 MIN READ',
     slug: 'stories-between-classes',
+    image: 'https://picsum.photos/seed/stories-between-classes/800/600',
     dek:
       'An illustrative feature placeholder about the everyday rhythms of student life.',
   },
@@ -33,6 +33,7 @@ export const stories: Story[] = [
     section: 'Sports',
     date: 'PLACEHOLDER • 3 MIN READ',
     slug: 'work-behind-the-game',
+    image: 'https://picsum.photos/seed/work-behind-the-game/800/600',
     dek:
       'A sample sports feature slot for coverage, analysis and campus athletics.',
   },
@@ -41,6 +42,7 @@ export const stories: Story[] = [
     section: 'Sci-Tech',
     date: 'PLACEHOLDER • 5 MIN READ',
     slug: 'small-questions',
+    image: 'https://picsum.photos/seed/small-questions/800/600',
     dek:
       'A replaceable space for student reporting on science, technology and ideas.',
   },
@@ -49,6 +51,7 @@ export const stories: Story[] = [
     section: 'Editorial',
     date: 'PLACEHOLDER • EDITORIAL',
     slug: 'editorial-desk',
+    image: 'https://picsum.photos/seed/editorial-desk/800/600',
     dek:
       'A clearly marked sample headline reserved for a future staff editorial.',
   },
@@ -57,6 +60,7 @@ export const stories: Story[] = [
     section: 'Opinion',
     date: 'PLACEHOLDER • 4 MIN READ',
     slug: 'campus-owes-readers',
+    image: 'https://picsum.photos/seed/campus-owes-readers/800/600',
     dek:
       'Opinion placeholder. Replace with a clearly attributed, edited contribution.',
   },
@@ -65,6 +69,7 @@ export const stories: Story[] = [
     section: 'Cartoon',
     date: 'PLACEHOLDER • CARTOON',
     slug: 'one-panel-many-questions',
+    image: 'https://picsum.photos/seed/one-panel-many-questions/800/600',
     dek:
       'A reserved space for an original cartoon and its artist credit.',
   },
@@ -73,6 +78,7 @@ export const stories: Story[] = [
     section: 'Multimedia',
     date: 'PLACEHOLDER • AUDIO',
     slug: 'sound-desk-preview',
+    image: 'https://picsum.photos/seed/sound-desk-preview/800/600',
     dek:
       'A reserved space for a verified student audio or video feature.',
   },
@@ -82,7 +88,7 @@ export const stories: Story[] = [
     date: 'November 28, 2026',
     slug: 'slu-foundation-week-day-3',
     dek: 'Saint Louis University celebrates its 115th Foundation Anniversary with a Science Month exhibit ribbon-cutting and performances by SLU-CCA groups.',
-    image: base + '/images/foundation-week-day-3.jpg',
+    image: 'https://picsum.photos/seed/foundation-week-day-3/800/600',
     body: `The celebration continues as Saint Louis University marks its 115th Foundation Anniversary through another day of meaningful activities on November 25, 2026, commemorating more than a century of faith, service, and excellence.
 
 The occasion also marks the birthday of School Principal Alejandro P. Pablico. The SLU community extends its warmest birthday greetings and wishes him continued success and abundant blessings.
@@ -99,7 +105,7 @@ Adding rhythm and color to the festivities, the Saint Louis University Center of
     date: 'November 28, 2026',
     slug: 'slu-foundation-week-day-2',
     dek: 'Different clubs and organizations prepare their booths, exhibits, and performances for Foundation Week.',
-    image: base + '/images/foundation-week-day-2.jpg',
+    image: 'https://picsum.photos/seed/foundation-week-day-2/800/600',
     body: `The excitement continues as different clubs and organizations prepare their booths, exhibits, and performances for the much-awaited Foundation Week celebration! Showcasing creativity, talent, and school spirit, each organization brings something unique to the festivities. 🏞️💙
 
 📸: Bayona, C., Rollon, J., Velasco, D.
@@ -111,7 +117,7 @@ Adding rhythm and color to the festivities, the Saint Louis University Center of
     date: 'November 25, 2026',
     slug: 'slu-foundation-week-day-1',
     dek: 'A look back at the highlights of Day 1 of Foundation Week 2026.',
-    image: base + '/images/foundation-week-day-1.jpg',
+    image: 'https://picsum.photos/seed/foundation-week-day-1/800/600',
     body: `A look back at the highlights of Day 1 of SLU BEdS Foundation Week 2026! 💛💙`,
   },
   {
@@ -120,7 +126,7 @@ Adding rhythm and color to the festivities, the Saint Louis University Center of
     date: 'November 25, 2026',
     slug: 'slu-foundation-week-kickoff',
     dek: 'SLU BEdS kicked off its Foundation Week celebration on November 23, 2026, with an opening program highlighted by the ceremonial dropping of banners.',
-    image: base + '/images/foundation-week-kickoff.jpg',
+    image: 'https://picsum.photos/seed/foundation-week-kickoff/800/600',
     body: `SLU BEdS kicked off its Foundation Week celebration on November 23, 2026, with an opening program highlighted by the ceremonial dropping of banners.
 
 Hosted by masters of ceremonies Jurimae Nica P. Balaoag and Franz Jeremiah W. Carpio, the program gathered students from different grade levels to witness the banner unveiling, marking the start of a week-long celebration. 🎉
@@ -134,7 +140,7 @@ Hosted by masters of ceremonies Jurimae Nica P. Balaoag and Franz Jeremiah W. Ca
     date: 'November 25, 2026',
     slug: 'happy-birthday-sir-alejandro-pablico',
     dek: 'The Louisian family extends its warmest birthday greetings to Principal Alejandro P. Pablico.',
-    image: base + '/images/birthday-principal.jpg',
+    image: 'https://picsum.photos/seed/happy-birthday-sir-alejandro-pablico/800/600',
     body: `The Louisian family extends its warmest birthday greetings to our beloved principal. May your special day be filled with happiness and meaningful moments. We pray that you may be blessed with good health, happiness, and many more years of success. Thank you for your continuous dedication and guidance to the SLU BEdS community, Sir! 💕
 
 Layout by: Andaya, R.`,
@@ -145,7 +151,7 @@ Layout by: Andaya, R.`,
     date: 'November 19, 2026',
     slug: 'the-pax-in-sheeps-clothing',
     dek: 'Just like an orange cunning fox, the Pax is not what truly meets the eye.',
-    image: base + '/images/pax-in-sheeps-clothing.jpg',
+    image: 'https://picsum.photos/seed/the-pax-in-sheeps-clothing/800/600',
     body: `Just like an orange cunning fox, the Pax is not what truly meets the eye.
 
 Behind the hollow promise of technological advancement and innovation lies a true horror awaiting the nation: the failure to uphold our role as environmental stewards and the inevitable depletion of natural resources. While President Marcos Jr. presents Pax Silica as an initiator of the Philippines’ promising economic growth, the price of progress comes at a heavy expense—in which the cost is the nation itself.
@@ -169,7 +175,7 @@ Pax may be as sly as a fox. Yet, the nation is well aware that it is not what me
     date: 'November 16, 2026',
     slug: 'slu-concludes-rosary-month-eucharistic-celebration',
     dek: 'Saint Louis University Basic Education School marked the culmination of Rosary and Mission Month with a Eucharistic Celebration on November 16, 2026.',
-    image: base + '/images/rosary-month-celebration.jpg',
+    image: 'https://picsum.photos/seed/slu-concludes-rosary-month-eucharistic-celebration/800/600',
     body: `The Saint Louis University Basic Education School (SLU BEdS) marked the culmination of Rosary and Mission Month with a Eucharistic Celebration held on November 16, 2026, at the SLU BEdS Open Court.
 
 Before concluding his homily, Rev. Fr. Isaac encouraged Louisians to set a good example wherever they go. “Be a good example wherever you are. You can continue being a Christian by continuing to have the values of faith,” he said, encouraging everyone to keep their faith and hope in God.
@@ -189,7 +195,7 @@ Following this, Mr. Alejandro P. Pablico thanked Rev. Fr. Isaac for presiding ov
     date: 'November 17, 2026',
     slug: 'landas-2026-day-2-highlights',
     dek: 'Day 2 of LANDAS brought Grade 12 students closer to their future careers through discussions on SONAHBS and SOL.',
-    image: base + '/images/landas-day-2.jpg',
+    image: 'https://picsum.photos/seed/landas-day-2/800/600',
     videoUrl: 'https://www.facebook.com/share/v/1ALSHMFRLt/',
     body: `The journey continues! Day 2 of LANDAS brought Grade 12 students closer to their future careers through discussions on the School of Nursing, Allied Health and Biological Sciences (SONAHBS) and the School of Law (SOL), alongside an informative session on available scholarships and financial grants.
 
@@ -206,7 +212,7 @@ As we take our next steps, may we find the courage to pursue our dreams and serv
     date: 'November 16, 2026',
     slug: 'the-symphony-of-a-victory',
     dek: 'Three bands from SLU BEdS - SH showcased their musical talents and earned recognition.',
-    image: base + '/images/symphony-of-a-victory.jpg',
+    image: 'https://picsum.photos/seed/symphony-of-a-victory/800/600',
     body: `Every performance begins long before the first note ever reaches an audience. Behind the music, the synchronicity, and the applause are stories of friendship, countless hours of practice, and a shared ambition that brings hearts together as one unique song.
 
 In the recent Battle of the Bands competition held in Baguio City, three bands from SLU BEdS - SH showcased their musical talents and earned recognition on stage: Unwinded, whose member Chris Josef Corpuz was named Best Drummer; J&J Sessions, which secured second place; and SiyangHi, which proudly took home the championship title.
@@ -224,7 +230,7 @@ Being part of a band is not simply about stepping onto a stage and playing songs
     date: 'November 17, 2026',
     slug: 'landas-2026-day-1',
     dek: 'Grade 12 students explored their strengths and discovered academic opportunities at SEA, SAMCIS, STELA, and SOM.',
-    image: base + '/images/landas-day-1.jpg',
+    image: 'https://picsum.photos/seed/landas-day-1/800/600',
     videoUrl: 'https://www.facebook.com/share/v/1cjATsjTtF/',
     body: `A day of self-discovery, inspiration, and endless possibilities! Relive the highlights of Day 1 as Grade 12 students explored their strengths and discovered the diverse academic opportunities offered by the School of Engineering and Architecture (SEA), School of Accountancy, Management, Computing and Information Studies (SAMCIS), School of Teacher Education and Liberal Arts (STELA), and School of Medicine (SOM).
 
@@ -241,7 +247,7 @@ Every journey begins with a direction. Where will yours lead?
     date: 'November 16, 2026',
     slug: 'talk-thesis-to-me',
     dek: 'Grade 12 researchers defend their final research studies.',
-    image: base + '/images/talk-thesis-to-me.jpg',
+    image: 'https://picsum.photos/seed/talk-thesis-to-me/800/600',
     body: `Look who did their research! Looks like the Louisian halls are quite busy these days, but not with the usual chatter. Lo and behold, Louisian researchers take the floor as Grade 12 researchers take the spotlight for the second day of their Final Research Defense, spearheaded by Sir Nelwyn Tejada. Adding to this academic agenda was guest speaker Ms. Angela Aratas, whose words of encouragement pushed the researchers to become their best selves and highlighted the significance of the pursuit of knowledge. And believe it or not, this was an academic affair worth waiting for.
 
 After months of experimentation and data gathering, literature reviews, countless sleepless nights, and academic crashouts, the researchers finally took center stage to present their innovative ideas and defend their studies. Ideas once formed through hours of brainstorming have evolved into reality and completed investigations, ready to face the verdict of panelists who are prepared to question, evaluate, and deliver their final judgments.
@@ -261,7 +267,7 @@ As the second day of the final defense comes to an end, it turns out that the Gr
     date: 'November 16, 2026',
     slug: 'slu-final-research-defense-batch-2027',
     dek: 'Grade 12 student-researchers defend their final research studies at the Final Research Defense.',
-    image: base + '/images/final-research-defense.jpg',
+    image: 'https://picsum.photos/seed/slu-final-research-defense-batch-2027/800/600',
     body: `Taking on the challenge of making research meaningful, Grade 12 student-researchers of Saint Louis University Basic Education School (SLU BEdS) formally opened the Final Research Defense of Batch 2027 anchored on the theme “Touchdown: Return from the Stars - Louisian Researchers Bringing New Discoveries Back to Earth,” at GD Hall on November 12, 2026.
 
 SLU BEdS Principal Alejandro P. Pablico commended the graduating batch for their perseverance and reminded them that integrity outweighs technical complexity during their panel presentations.
@@ -282,7 +288,7 @@ The program concluded with a recitation of the Louisian Researcher Affirmation l
     date: 'November 15, 2026',
     slug: 'slu-career-orientation-grade-12',
     dek: 'SLU BEdS holds Career Orientation for Grade 12 students.',
-    image: base + '/images/career-orientation.jpg',
+    image: 'https://picsum.photos/seed/slu-career-orientation-grade-12/800/600',
     body: `For many students, the transition from high school to college is a rough path to navigate, where the road seems so long that it feels intimidating. Faced with challenges in choosing career paths, the decision-making process can be difficult when the road signs pointing to the tracks they want to explore are overwhelming. In this time of uncertainty, the Center for Counseling and Wellness (CCW) organized LANDAS (Linking Aspirations and Navigating Decisions towards Achieving Success) for graduating students, held on November 10–11, 2026, at the Prince Bernard Gym, SLU Main Campus.
 
 Before facing the journey ahead, Day 1 of LANDAS kicked off with an interactive activity designed to help students reflect on their strengths and weaknesses. This was followed by the opening remarks of Principal Mr. Alejandro Pablico, who instilled the idea that every journey requires direction.
@@ -306,7 +312,7 @@ After the career orientation and overview of each department, an exciting segmen
     date: 'November 4, 2026',
     slug: 'louisians-dance-to-victory-inter-pe',
     dek: 'Louisians showcased their creativity, coordination, and teamwork as Grade 11 and Grade 12 students took the stage for their respective Inter-PE Aerobic Dance and Hip-hop Competitions.',
-    image: base + '/images/inter-pe-dance-competition.jpg',
+    image: 'https://picsum.photos/seed/louisians-dance-to-victory-inter-pe/800/600',
     body: `The Louisians showcased their creativity, coordination, and teamwork as Grade 11 and Grade 12 students took the stage for their respective Inter-PE Aerobic Dance and Hip-hop Competitions on October 26, 2026, as part of their Performance-Based Examination (PBE).
 
 The Grade 11 sections demonstrated their skills and energy in the Aerobic Dance Competition, with Care F claiming the championship. The following sections secured the top eight spots:

@@ -40,6 +40,20 @@
   --blue: #BFDBFE;
 
   /* ==========================================================================
+     Section-specific accent colors
+     Each section gets its own accent color used in kickers, labels, headers,
+     and article metadata across the publication.
+     ========================================================================== */
+  --section-news: #1F6FEB;
+  --section-feature: #7C3AED;
+  --section-sports: #DC2626;
+  --section-sci-tech: #059669;
+  --section-editorial: #B45309;
+  --section-column: #DB2777;
+  --section-cartoon: #6B7280;
+  --section-multimedia: #0891B2;
+
+  /* ==========================================================================
      Dark theme tokens
      ========================================================================== */
   [data-theme="dark"] {

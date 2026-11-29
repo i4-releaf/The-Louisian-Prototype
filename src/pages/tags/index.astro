@@ -1,0 +1,92 @@
+---
+import Layout from '../../components/Layout.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const allArticles = await getCollection('articles');
+const tagCounts = new Map<string, number>();
+allArticles.forEach((a) => {
+  if (a.data.draft || a.data.unlisted) return;
+  a.data.tags.forEach((tag) => {
+    tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+  });
+});
+const tagsWithCount = Array.from(tagCounts.entries()).filter(([, count]) => count >= 2);
+tagsWithCount.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+
+<Layout title="Tags — The Louisian" description="Browse The Louisian stories by topic tag.">
+  <Masthead />
+
+  <main class="wrap inner-page tags-index">
+    <div class="eyebrow"><span></span>THE LOUISIAN · TOPICS</div>
+    <h1>Tags</h1>
+    <p>Stories grouped by topic. Tags with at least two published stories appear here.</p>
+
+    <section class="tag-grid">
+      {tagsWithCount.map(([tag, count]) => (
+        <article class="tag-item">
+          <a href={`/tags/${tag}/`} class="tag-link">
+            <span class="tag-name">#{tag}</span>
+            <span class="tag-count">{count} story{count !== 1 ? 's' : ''}</span>
+          </a>
+        </article>
+      ))}
+    </section>
+  </main>
+
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  .tags-index {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-m);
+  }
+  .tags-index h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(40px, 5vw, 60px);
+    color: var(--navy);
+    margin: 0 0 var(--space-m);
+    letter-spacing: -0.04em;
+  }
+  .tags-index p {
+    color: var(--ink-2);
+    max-width: 68ch;
+    margin-bottom: var(--space-xl);
+  }
+  .tag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-m);
+  }
+  .tag-item {
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    padding: var(--space-m);
+    background: var(--base);
+  }
+  .tag-link {
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+  }
+  .tag-link:hover {
+    color: var(--ink-3);
+  }
+  .tag-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-0);
+    color: var(--ink);
+    display: block;
+    margin-bottom: var(--space-xs);
+  }
+  .tag-count {
+    font-size: var(--step--1);
+    color: var(--ink-2);
+  }
+</style>
