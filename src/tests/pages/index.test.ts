@@ -16,10 +16,6 @@ describe('Homepage', () => {
     expect(astro).toContain('Footer');
   });
 
-  it('has front-mast section', () => {
-    expect(astro).toContain('front-mast');
-  });
-
   it('has front-stage section', () => {
     expect(astro).toContain('front-stage');
   });

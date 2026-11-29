@@ -724,8 +724,9 @@ footer {
    ========================================================================== */
 
 .wrap {
-  width: min(1200px, calc(100% - 64px));
+  max-width: 1200px;
   margin-inline: auto;
+  padding-inline: var(--space-s);
 }
 
 .eyebrow {
