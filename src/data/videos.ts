@@ -5,7 +5,7 @@ export type Video = {
   slug: string;
   dek: string;
   videoUrl: string;
-  thumbnail: string;
+  thumbnail?: string;
   duration?: string;
 };
 
@@ -19,5 +19,25 @@ export const videos: Video[] = [
     videoUrl: 'https://www.facebook.com/TheLouisianSenHigh/videos/123456789',
     thumbnail: '/images/foundation-week-day-3.jpg',
     duration: '3:45',
+  },
+  {
+    title: 'LANDAS 2026: Day 2 Highlights!',
+    section: 'Multimedia',
+    date: 'November 17, 2026',
+    slug: 'landas-2026-day-2-video',
+    dek: 'Grade 12 students explored Science, Technology, Engineering, and Mathematics.',
+    videoUrl: 'https://www.facebook.com/share/v/1ALSHMFRLt/',
+    thumbnail: undefined,
+    duration: '2:30',
+  },
+  {
+    title: 'LANDAS 2026: Day 1 Highlights!',
+    section: 'Multimedia',
+    date: 'November 17, 2026',
+    slug: 'landas-2026-day-1-video',
+    dek: 'Grade 12 students explored their strengths and discovered academic opportunities.',
+    videoUrl: 'https://www.facebook.com/share/v/1cjATsjTtF/',
+    thumbnail: '/images/landas-day-1.jpg',
+    duration: '2:15',
   },
 ];

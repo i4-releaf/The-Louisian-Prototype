@@ -25,16 +25,28 @@ const { videos = [] } = Astro.props;
     {videos.map((v) => (
       <article class="video-card" key={v.slug}>
         <div class="video-thumbnail">
-          <a href={v.videoUrl} target="_blank" rel="noopener noreferrer" class="video-link">
-            <img src={v.thumbnail} alt={v.title} class="video-img" />
-            <div class="video-play-overlay">
-              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10" />
-                <polygon points="10 8 16 12 10 16 10 8" />
-              </svg>
-              <span class="play-text">Play</span>
-            </div>
-          </a>
+          {v.thumbnail ? (
+            <a href={v.videoUrl} target="_blank" rel="noopener noreferrer" class="video-link">
+              <img src={v.thumbnail} alt={v.title} class="video-img" />
+              <div class="video-play-overlay">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="10 8 16 12 10 16 10 8" />
+                </svg>
+                <span class="play-text">Play</span>
+              </div>
+            </a>
+          ) : (
+            <a href={v.videoUrl} target="_blank" rel="noopener noreferrer" class="video-link">
+              <div class="video-play-overlay">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="10 8 16 12 10 16 10 8" />
+                </svg>
+                <span class="play-text">Play</span>
+              </div>
+            </a>
+          )}
           {v.duration && (
             <span class="video-duration">{v.duration}</span>
           )}
