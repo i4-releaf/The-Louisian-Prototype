@@ -3,8 +3,8 @@ import { stories } from '../../data/stories';
 import { sections } from '../../data/sections';
 
 describe('stories', () => {
-  it('exports 9 placeholder stories', () => {
-    expect(stories).toHaveLength(8);
+  it('exports stories', () => {
+    expect(stories).toHaveLength(9);
   });
 
   it('every story has required fields', () => {
