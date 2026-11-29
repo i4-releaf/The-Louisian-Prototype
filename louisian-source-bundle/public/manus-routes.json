@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"Home"},{"path":"/article/:slug","title":"Article"},{"path":"/section/:slug","title":"Section archive"},{"path":"/editorial-board","title":"Editorial board"},{"path":"/issue","title":"Current issue"},{"path":"/about","title":"About"},{"path":"/contact","title":"Contact"},{"path":"/search","title":"Search"}]}

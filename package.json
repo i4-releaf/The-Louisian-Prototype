@@ -4,10 +4,10 @@
   "description": "Static site for The Louisian student publication",
   "type": "commonjs",
   "scripts": {
-    "dev": "echo 'Use: npm run generate'",
+    "dev": "astro dev",
     "generate": "node scripts/generate-site.js",
-    "build": "node scripts/generate-site.js",
-    "preview": "echo 'Site generated at dist/'",
+    "build": "astro build",
+    "preview": "astro preview",
     "test": "vitest run"
   },
   "keywords": [],
@@ -20,6 +20,8 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/netlify": "^8.2.14",
+    "astro": "^7.4.13",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }

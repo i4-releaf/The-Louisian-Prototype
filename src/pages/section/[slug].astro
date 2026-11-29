@@ -17,7 +17,7 @@ const { slug } = Astro.params;
 const sectionName = sections.find((s) => sectionSlug(s) === slug);
 
 if (!sectionName) {
-  return <></>;
+  return Astro.redirect('/404/');
 }
 
 const sectionStories = stories.filter((s) => s.section === sectionName);

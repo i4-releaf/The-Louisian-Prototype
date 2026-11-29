@@ -93,7 +93,8 @@ const articles = defineCollection({
 
 const issues = defineCollection({
   loader: "**/index.md",
-  schema: z.object({
+  schema: ({ image }) =>
+    z.object({
     volume: z.number().int().min(1).max(200),
     issueNumber: z.number().int().min(1).max(12),
     schoolYear: z.string().regex(/^\d{4}–\d{4}$/),

@@ -3,6 +3,8 @@ interface Props {
   activeSection?: string;
 }
 
+const { activeSection } = Astro.props;
+
 const sections = [
   { name: 'News', slug: 'news' },
   { name: 'Feature', slug: 'feature' },

@@ -16,7 +16,7 @@ const { slug } = Astro.params;
 const item = stories.find((s) => s.slug === slug);
 
 if (!item) {
-  return <></>;
+  return Astro.redirect('/404/');
 }
 
 const bodyParagraphs = [
