@@ -71,7 +71,7 @@ const socials = [
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
               )}
               {s.icon === 'spotify' && (
-                <path d="M2 4.87c-.09-.52-.17-.99-.17-1.47c0-.63.09-1.25.27-1.74L1.8 2.4c-.37-.96-.59-1.42-.59-1.42s-.23-.01-.51.07c-.28.08-.42.27-.42.64v19.28c0 .28.17.52.42.64l.51-.07c.29-.09.51-.07.51-.07s.22-.46.59-1.42l2.36-2.36c-.19-.39-.29-.84-.29-1.31c0-.54.1-1.05.29-1.51l1.24-1.24c.39-.39 1.05-.39 1.51-.29l1.24 1.24c.39.39.39 1.04 0 1.51L8.12 14H14c1.65 0 3-1.35 3-3V5c0-1.65-1.35-3-3-3H4.12c-.97 0-1.83.55-2.29 1.35l-1.24 1.24c-.39.39-.59.91-.59 1.47c0 .47.16.92.39 1.31l1.24 1.24c.39.39 1.04.39 1.51 0l1.24-1.24c.23-.24.35-.56.35-.91 0-.35-.12-.68-.35-.91l-1.24-1.24c-.78-.77-2.09-.77-2.86 0L2.49 7.16c-.39.39-.59.91-.59 1.47c0 .47.16.92.39 1.31l1.24 1.24c.19.19.44.29.7.29s.51-.1.7-.29z" />
+                <path d="M2 4.87c-.09-.52-.17-.99-.17-1.47c0-.63.09-1.25.27-1.74L1.8 2.4c-.37-.96-.59-1.42-.59-1.42s-.23-.01-.51.07c-.28.08-.42.27-.42.64v19.28c0 .28.17.52.42.64l.51-.07c.29-.09.51-.07.51-.07s.22-.46.59-1.42l2.36-2.36c-.19-.39-.29-.84-.29-1.31c0-.54.1-1.05.29-1.51l1.24-1.24c.39-.39 1.05-.39 1.51-.29l1.24 1.24c.39.39.39 1.04 0 1.51L8.12 14H14c1.65 0 3-1.35 3-3V5c0-1.65-1.35-3-3-3H4.12c-.97 0-1.83.55-2.29 1.35l-1.24 1.24c-.39.39-.59.91-.59 1.47c0 .47.16.92.39 1.31l1.24 1.24c.39.39.39 1.04 0 1.51L8.12 14H14c1.65 0 3-1.35 3-3V5c0-1.65-1.35-3-3-3H4.12c-.97 0-1.83.55-2.29 1.35l-1.24 1.24c-.39.39-.59.91-.59 1.47c0 .47.16.92.39 1.31l1.24 1.24c.39.39.39 1.04 0 1.51L8.12 14H14c1.65 0 3-1.35 3-3V5c0-1.65-1.35-3-3-3H4.12c-.97 0-1.83.55-2.29 1.35l-1.24 1.24c-.39.39-.59.91-.59 1.47c0 .47.16.92.39 1.31l1.24 1.24c.39.39.39 1.04 0 1.51L8.12 14H14c1.65 0 3-1.35 3-3V5c0-1.65-1.35-3-3-3H4.12c-.97 0-1.83.55-2.29 1.35l-1.24 1.24c-.39.39-.59.91-.59 1.47c0 .47.16.92.39 1.31l1.24 1.24c.19.19.44.29.7.29s.51-.1.7-.29z" />
               )}
             </svg>
           </a>
@@ -89,7 +89,7 @@ const socials = [
 <style>
   .footer {
     background-color: #0F2342;
-    color: var(--paper);
+    color: #FFFDF8;
     margin-top: var(--space-3xl);
     padding: var(--space-3xl) 0 var(--space-xl);
   }
@@ -99,10 +99,10 @@ const socials = [
     gap: var(--space-2xl);
   }
   .footer-name {
-    font-family: var(--font-display);
+    font-family: 'Playfair Display', Georgia, serif;
     font-weight: 900;
     letter-spacing: 0.35em;
-    color: var(--gold);
+    color: #FBBF24;
     font-size: 34px;
     margin: 0 0 var(--space-s) 0;
     line-height: 1;
@@ -120,10 +120,10 @@ const socials = [
     letter-spacing: 0.05em;
   }
   .footer-heading {
-    font-family: var(--font-display);
+    font-family: 'Playfair Display', Georgia, serif;
     font-weight: 700;
     font-size: 20px;
-    color: var(--gold);
+    color: #FBBF24;
     margin: 0 0 var(--space-m) 0;
     letter-spacing: 0.05em;
     text-transform: uppercase;
@@ -134,13 +134,13 @@ const socials = [
     gap: var(--space-xs);
   }
   .footer-link {
-    color: var(--paper);
+    color: #FFFDF8;
     text-decoration: none;
     font-size: 16px;
     line-height: 1.6;
   }
   .footer-link:hover {
-    color: var(--gold);
+    color: #FBBF24;
   }
   .footer-address {
     color: rgba(253, 253, 248, 0.85);
@@ -153,12 +153,12 @@ const socials = [
     margin: 0 0 var(--space-xs) 0;
   }
   .footer-address a {
-    color: var(--paper);
+    color: #FFFDF8;
     text-decoration: underline;
     text-underline-offset: 2px;
   }
   .footer-address a:hover {
-    color: var(--gold);
+    color: #FBBF24;
   }
   .footer-label {
     color: rgba(253, 253, 248, 0.6);
@@ -180,12 +180,12 @@ const socials = [
     height: 44px;
     background: rgba(253, 253, 248, 0.1);
     border-radius: var(--radius-sm);
-    color: var(--paper);
+    color: #FFFDF8;
     text-decoration: none;
   }
   .footer-social-link:hover {
-    background: var(--gold);
-    color: var(--navy);
+    background: #FBBF24;
+    color: #0F2342;
   }
   .social-icon {
     color: currentColor;
