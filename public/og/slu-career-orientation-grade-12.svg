@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+    <defs>
+      <linearGradient id="bgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" style="stop-color:#0F2342;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#081426;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+    <!-- Background -->
+    <rect width="1200" height="630" fill="url(#bgGradient)" />
+    <!-- Gold accent bar -->
+    <rect x="0" y="0" width="1200" height="8" fill="#1F6FEB" />
+    <rect x="0" y="622" width="1200" height="8" fill="#1F6FEB" />
+    <!-- The Louisian wordmark -->
+    <text x="60" y="120" font-family="Playfair Display, serif" font-size="56" font-weight="900" fill="#FFFDF8" letter-spacing="0.35em">THE</text>
+    <text x="60" y="185" font-family="Playfair Display, serif" font-size="64" font-weight="900" fill="#FBBF24" letter-spacing="0.04em">LOUISIAN</text>
+    <text x="60" y="215" font-family="Montserrat, sans-serif" font-size="16" font-weight="600" fill="#BFDBFE" letter-spacing="0.17em">Verum Praenuntiae</text>
+    <!-- Section label -->
+    <rect x="60" y="260" width="4" height="32" fill="#1F6FEB" />
+    <text x="74" y="284" font-family="Montserrat, sans-serif" font-size="14" font-weight="800" fill="#1F6FEB" letter-spacing="0.14em" text-transform="uppercase">News</text>
+    <!-- Title -->
+    <text x="60" y="340" font-family="Playfair Display, serif" font-size="48" font-weight="700" fill="#FFFDF8" line-height="1.2">“Where Do I Go From Here?”: SLU BEdS Holds Career Orientation for Grade 12 Students</text>
+    <!-- Footer -->
+    <text x="60" y="590" font-family="Montserrat, sans-serif" font-size="14" font-weight="600" fill="#BFDBFE" letter-spacing="0.12em">THE LOUISIAN · SLU BEdS · Senior High Department</text>
+    <text x="60" y="612" font-family="Montserrat, sans-serif" font-size="12" font-weight="600" fill="#BFDBFE" opacity="0.7">Saint Louis University BEdS · Baguio, Philippines</text>
+  </svg>

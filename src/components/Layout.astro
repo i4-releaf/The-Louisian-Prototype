@@ -2,9 +2,10 @@
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
 }
 
-const { title = 'The Louisian', description } = Astro.props;
+const { title = 'The Louisian', description, ogImage } = Astro.props;
 import BreakingTicker from './BreakingTicker.astro';
 import { stories } from '../data/stories';
 import '../styles/global.css';
@@ -25,6 +26,17 @@ import '../styles/global.css';
     </script>
     {title && <title>{title} — The Louisian</title>}
     {description && <meta name="description" content={description} />}
+    {ogImage && (
+      <>
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="The Louisian" />
+        <meta property="og:image" content={ogImage} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={ogImage} />
+      </>
+    )}
   </head>
   <body class="bg-paper text-ink">
     <a href="#main" class="skip-link">Skip to content</a>

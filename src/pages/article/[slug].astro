@@ -59,6 +59,7 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 <Layout
   title={`${item.title} — The Louisian`}
   description={item.dek}
+  ogImage={`/og/${slug}.svg`}
 >
   <Masthead activeSection={sectionSlug(item.section)} />
 

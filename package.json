@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "generate": "node scripts/generate-site.js",
-    "build": "astro build && pagefind --site dist",
+    "build": "node scripts/generate-og-images.js && astro build && pagefind --site dist",
     "preview": "astro preview",
     "test": "vitest run"
   },

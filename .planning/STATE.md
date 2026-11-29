@@ -1,41 +1,47 @@
 # Phase Handoff State — The Louisian
 
 ## Current Phase
-**Phase 4: Contact Form** — COMPLETE
+**Phase 5: OG Images** — COMPLETE
 
 ## Completed Work
-- Contact page rewritten with two-column layout (contact info left, form right)
-- Netlify Forms integration: `name="contact"`, `netlify` attribute, `form-name` hidden input
-- Honeypot field (`bot-field`) for spam protection
-- Purpose select field (Tip, Letter, Correction/Privacy, Join, Other)
-- Required consent checkbox
-- Form redirects to `/contact/thanks/` on success
-- `src/pages/contact/thanks.astro` — Contact form success page
-- Section-specific color applied to contact page eyebrow (`--section-news`)
+- `scripts/generate-og-images.js` — Generates SVG OG images for all articles from both `src/content/articles/` and `src/data/stories.ts`
+- `src/content.config.ts` — Updated to use `glob()` loader pattern, added default export with `collections` and named exports
+- `src/components/Layout.astro` — Added `ogImage` prop, Open Graph meta tags (og:type, og:site_name, og:image, og:image:width, og:image:height, twitter:card, twitter:image)
+- `src/pages/article/[slug].astro` — Passes `ogImage={`/og/${slug}.svg`}` to Layout
+- `package.json` — build script: `node scripts/generate-og-images.js && astro build && pagefind --site dist`
+- 24 OG SVG images generated in `public/og/` → `dist/og/`
 
-## Bold Change: Two-Column Contact Layout
-- Left column: contact info cards (email, purpose guide, response time, social links)
-- Right column: contact form with all required fields
-- Responsive: stacks to single column on mobile (< 900px)
-- Social links with hover effects (Facebook, Instagram, X, Spotify)
+## Bold Change: Section-Specific Color Theming
+- Added section color tokens to `src/styles/global.css`:
+  - `--section-news` (#1F6FEB), `--section-feature` (#7C3AED), `--section-sports` (#DC2626)
+  - `--section-sci-tech` (#059669), `--section-editorial` (#B45309), `--section-column` (#DB2777)
+  - `--section-cartoon` (#6B7280), `--section-multimedia` (#0891B2)
+- `src/components/StoryCard.astro` — Category eyebrow uses section color via inline style
+- `src/pages/article/[slug].astro` — Section eyebrow uses section color via inline sectionColorMap
 
 ## Build Status
-- `npm run build` — PASSES (static output to `dist/`, Pagefind index generated)
+- `npm run build` — PASSES (static output to `dist/`, Pagefind index generated, 24 OG SVGs generated)
 - `npm test` — 135/135 passing across 19 test files
+- `git push origin main` — PUSHED (7776f426)
+
+## gstack Review/QA/Ship
+- gstack v1.104.5.0 installed globally for OpenCode host
+- `gh` CLI not installed — manual PR creation/merge required via GitHub web UI
+- Build + tests verified locally
 
 ## Next Phase
-**Phase 5: OG Images** — Auto-generate branded 1200×630 social cards
-
-## Files Modified (this session)
-- `src/pages/contact.astro` — Two-column contact layout + Netlify Forms integration
-- `src/pages/contact/thanks.astro` — Contact success page (existing, unchanged)
-
-## Decisions Made
-- Netlify Forms used for contact form (matches Netlify hosting)
-- Honeypot field for spam protection
-- Purpose select field matches SPEC.md categories
-- Consent checkbox required for form submission
-- Section color theming applied to contact page eyebrow
+**All phases complete.** The Louisian site is fully built with:
+- Newspaper front page homepage
+- Dark theme toggle
+- Sticky engagement rail on articles
+- Article header bar (reading time, share, byline)
+- Section-specific color theming
+- Pagefind full-text search
+- Contact form with Netlify Forms
+- OG images for all articles
+- Two-column contact layout
+- Content collections (3 articles, 3 authors, 1 issue, 1 page)
+- All 8 section pages, author archives, tag archives, issue detail pages
 
 ## Next Action
-Proceed to Phase 5: OG Images — Auto-generate branded 1200×630 social cards
+No further phases. Site is ready for launch on Netlify.
