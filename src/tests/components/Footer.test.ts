@@ -12,20 +12,20 @@ describe('Footer.astro', () => {
     expect(astro).toContain('THE LOUISIAN');
   });
 
-  it('has explore links', () => {
-    expect(astro).toContain('Explore');
-    expect(astro).toContain('Current issue');
-    expect(astro).toContain('Editorial board');
-    expect(astro).toContain('About');
-    expect(astro).toContain('Contact');
-  });
-
-  it('has section links', () => {
+  it('has sections links', () => {
     expect(astro).toContain('Sections');
     expect(astro).toContain('News');
     expect(astro).toContain('Feature');
     expect(astro).toContain('Sports');
     expect(astro).toContain('Sci-Tech');
+    expect(astro).toContain('Issues');
+  });
+
+  it('has contact links', () => {
+    expect(astro).toContain('Contact');
+    expect(astro).toContain('Email');
+    expect(astro).toContain('Facebook');
+    expect(astro).toContain('Instagram');
   });
 
   it('has copyright text', () => {
