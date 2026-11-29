@@ -1,0 +1,164 @@
+---
+import Layout from '../components/Layout.astro';
+import Masthead from '../components/Masthead.astro';
+import Footer from '../components/Footer.astro';
+import Photo from '../components/Photo.astro';
+---
+
+<Layout title="Current Issue — The Louisian" description="A home for the latest edition of The Louisian.">
+  <Masthead activeSection="" />
+
+  <main class="wrap inner-page issue-page">
+    <div class="eyebrow"><span></span>THE LOUISIAN · PUBLICATION</div>
+    <div class="issue-page-grid">
+      <div class="issue-cover large">
+        <div class="cover-frame">
+          <span>THE LOUISIAN</span>
+          <strong>ISSUE<br />NO. 01</strong>
+          <small>REPLACE WITH APPROVED COVER</small>
+        </div>
+      </div>
+      <div>
+        <h1>Current issue</h1>
+        <p class="lead-paragraph">
+          A home for the latest edition of The Louisian.
+        </p>
+        <p>
+          Issue number, publication date, cover art and reading links are
+          replaceable placeholders. Add verified issue details and a print or
+          digital edition link when available.
+        </p>
+        <div class="issue-details">
+          <div>
+            <span>ISSUE</span>
+            <strong>NO. 01 · PLACEHOLDER</strong>
+          </div>
+          <div>
+            <span>RELEASED</span>
+            <strong>DATE TO BE CONFIRMED</strong>
+          </div>
+          <div>
+            <span>FORMAT</span>
+            <strong>PUBLICATION DETAILS PENDING</strong>
+          </div>
+        </div>
+        <div class="issue-actions" style="margin-top: var(--space-xl);">
+          <a href="#" class="button button-navy">
+            Read on HeyZine
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#" class="button button-paper" style="margin-left: var(--space-s);">
+            Download PDF
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  .issue-page {
+    padding-bottom: var(--space-xl);
+  }
+  .issue-page .eyebrow span {
+    background: var(--gold);
+  }
+  .issue-page .eyebrow > *:not(span) {
+    color: var(--darkgold);
+  }
+  .issue-page h1 {
+    font: 500 clamp(40px, 5vw, 60px) / 0.9 var(--font-display);
+    letter-spacing: -0.04em;
+    color: var(--navy);
+    margin: 0 0 var(--space-m) 0;
+  }
+  .lead-paragraph {
+    font: 400 18px / 1.6 var(--font-ui);
+    color: var(--ink-2);
+    max-width: 68ch;
+    margin: 0 0 var(--space-m) 0;
+  }
+  .issue-page-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .issue-cover {
+    position: relative;
+  }
+  .issue-cover.large {
+    margin-left: 0;
+    width: 100%;
+    padding: 7px;
+    box-shadow: 5px 6px 0 rgba(251, 191, 36, 0.45);
+  }
+  .cover-frame {
+    border: 2px solid var(--gold);
+    padding: 12px;
+    background: var(--paper);
+    display: inline-block;
+  }
+  .cover-frame span {
+    font-size: 10px;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .cover-frame strong {
+    font: 700 26px / 0.95 var(--font-display);
+    letter-spacing: -0.04em;
+    color: var(--navy);
+    display: block;
+    line-height: 1.1;
+  }
+  .cover-frame small {
+    font-size: 6px;
+    letter-spacing: 0.1em;
+    color: var(--ink-2);
+    display: block;
+    margin-top: 6px;
+  }
+  .issue-details {
+    margin-top: var(--space-xl);
+  }
+  .issue-details > div {
+    margin-bottom: var(--space-s);
+    font-size: var(--step--1);
+  }
+  .issue-details span {
+    color: var(--ink-2);
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+  }
+  .issue-details strong {
+    color: var(--navy);
+  }
+  .issue-actions {
+    display: flex;
+    gap: var(--space-s);
+  }
+
+  @media (max-width: 900px) {
+    .issue-page-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .issue-actions {
+      flex-direction: column;
+    }
+    .issue-actions .button {
+      width: 100%;
+      justify-content: center;
+      margin-left: 0 !important;
+    }
+  }
+</style>
