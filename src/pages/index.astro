@@ -8,8 +8,6 @@ import { stories } from '../data/stories';
 import { videos } from '../data/videos';
 import { sections, sectionSlug } from '../data/sections';
 
-const base = '/The-Louisian-Prototype';
-
 const lead = stories[0];
 const secondary = stories.slice(1, 5);
 ---
@@ -21,8 +19,8 @@ const secondary = stories.slice(1, 5);
   <nav class="edition-strip wrap" aria-label="Current print issue">
     <p class="edition-meta"><span>Current issue</span> Vol. 04 · No. 1 <i aria-hidden="true">/</i> S.Y. 2026–2027</p>
     <div class="edition-actions">
-      <a href={`${base}/issues/vol-04-issue-01/`}>Read the issue <span aria-hidden="true">→</span></a>
-      <a href={`${base}/issues/vol-04-issue-01/pdf/`}>Download PDF</a>
+      <a href="/issues/vol-04-issue-01/">Read the issue <span aria-hidden="true">→</span></a>
+      <a href="/issues/vol-04-issue-01/pdf/">Download PDF</a>
     </div>
   </nav>
 
@@ -43,7 +41,7 @@ const secondary = stories.slice(1, 5);
           <span class="headline-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="headline-copy">
             <p class="headline-meta">{s.section}<span aria-hidden="true"> · </span>{s.date}</p>
-            <h3><a href={`${base}/article/${s.slug}/`}>{s.title}</a></h3>
+            <h3><a href={`/article/${s.slug}/`}>{s.title}</a></h3>
           </div>
         </article>
       ))}
@@ -68,7 +66,7 @@ const secondary = stories.slice(1, 5);
               {deskLead ? (
                 <>
                   <h3 class="desk-title">
-                    <a href={`${base}/article/${deskLead.slug}/`}>{deskLead.title}</a>
+                    <a href={`/article/${deskLead.slug}/`}>{deskLead.title}</a>
                   </h3>
                   <p class="desk-dek">{deskLead.dek}</p>
                 </>
@@ -76,7 +74,7 @@ const secondary = stories.slice(1, 5);
                 <p class="desk-empty">Desk open for first assignment.</p>
               )}
             </div>
-            <a href={`${base}/section/${sectionSlug(section)}/`} class="desk-arrow">
+            <a href={`/section/${sectionSlug(section)}/`} class="desk-arrow">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -102,7 +100,7 @@ const secondary = stories.slice(1, 5);
     </form>
     <p class="newsletter-privacy">
       We respect your privacy.{' '}
-      <a href={`${base}/contact/#privacy`} style="color: var(--gold);">View our privacy policy.</a>
+      <a href="/contact/#privacy" style="color: var(--gold);">View our privacy policy.</a>
     </p>
   </section>
 

@@ -8,7 +8,6 @@ interface Props {
 }
 
 const { stories = [] } = Astro.props;
-const base = '/The-Louisian-Prototype';
 ---
 
 <div class="breaking-ticker">
@@ -16,12 +15,12 @@ const base = '/The-Louisian-Prototype';
   <div class="ticker-marquee">
     <div class="ticker-content">
       {stories.map((s) => (
-        <a href={`${base}/section/${s.section.toLowerCase().replace(/[^a-z]+/g, '-')}/${s.slug}/`} class="ticker-item">
+        <a href={`/section/${s.section.toLowerCase().replace(/[^a-z]+/g, '-')}/${s.slug}/`} class="ticker-item">
           {s.title}
         </a>
       ))}
       {stories.map((s) => (
-        <a href={`${base}/section/${s.section.toLowerCase().replace(/[^a-z]+/g, '-')}/${s.slug}/`} class="ticker-item">
+        <a href={`/section/${s.section.toLowerCase().replace(/[^a-z]+/g, '-')}/${s.slug}/`} class="ticker-item">
           {s.title}
         </a>
       ))}

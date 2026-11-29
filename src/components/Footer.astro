@@ -1,8 +1,6 @@
 ---
 interface Props {}
 
-const base = '/The-Louisian-Prototype';
-
 const sections = [
   { name: 'News', slug: 'news' },
   { name: 'Feature', slug: 'feature' },
@@ -36,9 +34,9 @@ const socials = [
       <h3 class="footer-heading">Sections</h3>
       <nav class="footer-nav">
         {sections.map((section) => (
-          <a href={`${base}/section/${section.slug}/`} class="footer-link">{section.name}</a>
+          <a href={`/section/${section.slug}/`} class="footer-link">{section.name}</a>
         ))}
-        <a href={`${base}/issues/`} class="footer-link">Issues</a>
+        <a href="/issues/" class="footer-link">Issues</a>
       </nav>
     </div>
 

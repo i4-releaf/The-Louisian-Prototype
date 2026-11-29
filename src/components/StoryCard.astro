@@ -15,7 +15,6 @@ interface Props {
 const { story, numbered, variant = 'standard' } = Astro.props;
 const sectionSlug = (name: string) =>
   name.toLowerCase().replace(/[^a-z]+/g, '-');
-const base = '/The-Louisian-Prototype';
 
 const sectionColorMap: Record<string, string> = {
   news: 'var(--section-news)',
@@ -41,7 +40,7 @@ const sectionColor = sectionColorMap[story.section.toLowerCase()] || 'var(--ink-
     </div>
     {story.image && (
       <div class="story-image">
-        <a href={`${base}/article/${story.slug}/`} aria-label={`Read sample story: ${story.title}`}>
+        <a href={`/article/${story.slug}/`} aria-label={`Read sample story: ${story.title}`}>
           <img src={story.image} alt="Illustrative placeholder image, to be replaced with publication photography" />
           <span class="photo-note">ILLUSTRATIVE IMAGE</span>
         </a>
@@ -49,12 +48,12 @@ const sectionColor = sectionColorMap[story.section.toLowerCase()] || 'var(--ink-
     )}
     <span class="story-status">{story.date}</span>
     <h3>
-      <a href={`${base}/article/${story.slug}/`}>{story.title}</a>
+      <a href={`/article/${story.slug}/`}>{story.title}</a>
     </h3>
     <p>{story.dek}</p>
   </div>
   <a
-    href={`${base}/article/${story.slug}/`}
+    href={`/article/${story.slug}/`}
     class="story-arrow"
     aria-label={`Read ${story.title}`}
   >
