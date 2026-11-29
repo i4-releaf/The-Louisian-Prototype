@@ -13,13 +13,14 @@ interface Props {
 }
 
 const { videos = [] } = Astro.props;
+const base = '/The-Louisian-Prototype';
 ---
 
 <section class="wrap video-section" aria-label="Latest videos">
   <div class="video-header">
     <div class="eyebrow"><span></span>VIDEOS</div>
     <h2 class="video-title">Latest Videos</h2>
-    <a href="/video/" class="video-view-all">View all →</a>
+    <a href={`${base}/video/`} class="video-view-all">View all →</a>
   </div>
   <div class="video-grid">
     {videos.map((v) => (

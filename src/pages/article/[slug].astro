@@ -6,6 +6,8 @@ import Photo from '../../components/Photo.astro';
 import { stories } from '../../data/stories';
 import { sections, sectionSlug } from '../../data/sections';
 
+const base = '/The-Louisian-Prototype';
+
 export function getStaticPaths() {
   return stories.map((story) => ({
     params: { slug: story.slug },
@@ -86,7 +88,7 @@ const sectionDisplay = item.section.charAt(0).toUpperCase() + item.section.slice
                 <p>{sb.text}</p>
               </>
             ))}
-            <a href={`/section/${sectionSlug(item.section)}/`} class="text-link">
+            <a href={`${base}/section/${sectionSlug(item.section)}/`} class="text-link">
               Back to {item.section}
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
@@ -97,7 +99,7 @@ const sectionDisplay = item.section.charAt(0).toUpperCase() + item.section.slice
 
         <aside class="article-rail">
           <div class="rail-back">
-            <a href={`/section/${sectionSlug(item.section)}/`} class="rail-link">
+            <a href={`${base}/section/${sectionSlug(item.section)}/`} class="rail-link">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -148,7 +150,7 @@ const sectionDisplay = item.section.charAt(0).toUpperCase() + item.section.slice
                 <div key={s.slug} class="related-item">
                   <div class="related-index">{sections.indexOf(s.section) + 1}</div>
                   <div class="related-copy">
-                    <h4 class="related-title"><a href={`/article/${s.slug}/`}>{s.title}</a></h4>
+                    <h4 class="related-title"><a href={`${base}/article/${s.slug}/`}>{s.title}</a></h4>
                     <p class="related-dek">{s.dek}</p>
                   </div>
                 </div>

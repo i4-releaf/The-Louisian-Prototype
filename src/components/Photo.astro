@@ -9,11 +9,12 @@ interface Props {
 }
 
 const { story, className = '' } = Astro.props;
+const base = '/The-Louisian-Prototype';
 ---
 
 {story.image && (
   <a
-    href={`/article/${story.slug}/`}
+    href={`${base}/article/${story.slug}/`}
     class={`story-image ${className}`}
     aria-label={`Read sample story: ${story.title}`}
   >

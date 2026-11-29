@@ -7,6 +7,8 @@ import Photo from '../../components/Photo.astro';
 import { stories } from '../../data/stories';
 import { sections, sectionSlug } from '../../data/sections';
 
+const base = '/The-Louisian-Prototype';
+
 export function getStaticPaths() {
   return sections.map((section) => ({
     params: { slug: sectionSlug(section) },
@@ -17,7 +19,7 @@ const { slug } = Astro.params;
 const sectionName = sections.find((s) => sectionSlug(s) === slug);
 
 if (!sectionName) {
-  return Astro.redirect('/404/');
+  return Astro.redirect(`${base}/404/`);
 }
 
 const sectionStories = stories.filter((s) => s.section === sectionName);
@@ -55,7 +57,7 @@ const deskNumber = String(sections.indexOf(sectionName) + 1).padStart(2, '0');
             <div class="archive-feature-copy">
               <div class="eyebrow"><span></span>{lead.section} · SAMPLE FILE</div>
               <h2>
-                <a href={`/article/${lead.slug}/`}>{lead.title}</a>
+                <a href={`${base}/article/${lead.slug}/`}>{lead.title}</a>
               </h2>
               <p>{lead.dek}</p>
               <span class="story-status">{lead.date}</span>
@@ -65,7 +67,7 @@ const deskNumber = String(sections.indexOf(sectionName) + 1).padStart(2, '0');
             <div class="archive-feature-copy">
               <div class="eyebrow"><span></span>{lead.section} · SAMPLE FILE</div>
               <h2>
-                <a href={`/article/${lead.slug}/`}>{lead.title}</a>
+                <a href={`${base}/article/${lead.slug}/`}>{lead.title}</a>
               </h2>
               <p>{lead.dek}</p>
               <span class="story-status">{lead.date}</span>

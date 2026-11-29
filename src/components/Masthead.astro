@@ -7,6 +7,8 @@ const { activeSection } = Astro.props;
 
 import ThemeToggle from './ThemeToggle.astro';
 
+const base = '/The-Louisian-Prototype';
+
 const sections = [
   { name: 'News', slug: 'news' },
   { name: 'Feature', slug: 'feature' },
@@ -26,8 +28,8 @@ const sections = [
 </div>
 <header class="masthead wrap">
   <div class="brand-lockup">
-    <img src="/images/louisian-crest.png" alt="The Louisian crest" class="crest-img" aria-label="The Louisian crest" />
-    <a href="/" class="wordmark">
+    <img src={`${base}/images/louisian-crest.png`} alt="The Louisian crest" class="crest-img" aria-label="The Louisian crest" />
+    <a href={base} class="wordmark">
       <span>THE</span>
       <strong>LOUISIAN</strong>
       <small>Verum Praenuntiae</small>
@@ -36,7 +38,7 @@ const sections = [
   <nav class="nav-section">
     {sections.map((section) => (
       <a
-        href={`/section/${section.slug}/`}
+        href={`${base}/section/${section.slug}/`}
         class={activeSection === section.slug ? 'active' : ''}
       >
         {section.name}
@@ -44,7 +46,7 @@ const sections = [
     ))}
   </nav>
   <div class="masthead-tools">
-    <a href="/issue/" class="issue-link">Current issue</a>
+    <a href={`${base}/issue/`} class="issue-link">Current issue</a>
     <ThemeToggle />
     <button
       class="icon-button search-toggle"
@@ -86,13 +88,13 @@ const sections = [
       </svg>
     </button>
     <ul class="mobile-nav-list">
-      <li><a href="/" class="mobile-nav-link">Home</a></li>
+      <li><a href={base} class="mobile-nav-link">Home</a></li>
       {sections.map((section) => (
-        <li><a href={`/section/${section.slug}/`} class={`mobile-nav-link ${activeSection === section.slug ? 'active' : ''}`}>{section.name}</a></li>
+        <li><a href={`${base}/section/${section.slug}/`} class={`mobile-nav-link ${activeSection === section.slug ? 'active' : ''}`}>{section.name}</a></li>
       ))}
-      <li><a href="/about/" class="mobile-nav-link">About</a></li>
-      <li><a href="/board/" class="mobile-nav-link">Editorial Board</a></li>
-      <li><a href="/contact/" class="mobile-nav-link">Contact</a></li>
+      <li><a href={`${base}/about/`} class="mobile-nav-link">About</a></li>
+      <li><a href={`${base}/board/`} class="mobile-nav-link">Editorial Board</a></li>
+      <li><a href={`${base}/contact/`} class="mobile-nav-link">Contact</a></li>
     </ul>
   </div>
 </nav>

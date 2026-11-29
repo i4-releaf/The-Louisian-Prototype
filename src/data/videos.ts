@@ -9,6 +9,8 @@ export type Video = {
   duration?: string;
 };
 
+const base = '/The-Louisian-Prototype';
+
 export const videos: Video[] = [
   {
     title: 'SLU BEdS Foundation Week Day 3 Celebration',
@@ -17,7 +19,7 @@ export const videos: Video[] = [
     slug: 'slu-foundation-week-day-3-video',
     dek: 'Ribbon-cutting ceremony for Science Month exhibit and SLU-CCA performances.',
     videoUrl: 'https://www.facebook.com/TheLouisianSenHigh/videos/123456789',
-    thumbnail: '/images/foundation-week-day-3.jpg',
+    thumbnail: base + '/images/foundation-week-day-3.jpg',
     duration: '3:45',
   },
   {
@@ -37,7 +39,7 @@ export const videos: Video[] = [
     slug: 'landas-2026-day-1-video',
     dek: 'Grade 12 students explored their strengths and discovered academic opportunities.',
     videoUrl: 'https://www.facebook.com/share/v/1cjATsjTtF/',
-    thumbnail: '/images/landas-day-1.jpg',
+    thumbnail: base + '/images/landas-day-1.jpg',
     duration: '2:15',
   },
 ];
