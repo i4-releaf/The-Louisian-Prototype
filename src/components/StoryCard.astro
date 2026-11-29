@@ -1,0 +1,190 @@
+---
+interface Props {
+  story: {
+    title: string;
+    section: string;
+    date: string;
+    slug: string;
+    dek: string;
+    image?: string;
+  };
+  numbered?: string;
+  variant?: 'standard' | 'compact' | 'lead';
+}
+
+const { story, numbered, variant = 'standard' } = Astro.props;
+const sectionSlug = (name: string) =>
+  name.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+
+<article
+  class={`story-link-row story-link-row--${variant} ${numbered ? `story-link-numbered-${numbered}` : ''}`}
+>
+  <div class="story-link-index">{numbered || story.section}</div>
+  <div class="story-link-copy">
+    <div class="eyebrow">
+      <span></span>
+      {story.section}
+    </div>
+    {story.image && (
+      <div class="story-image">
+        <a href={`/article/${story.slug}/`} aria-label={`Read sample story: ${story.title}`}>
+          <img src={story.image} alt="Illustrative placeholder image, to be replaced with publication photography" />
+          <span class="photo-note">ILLUSTRATIVE IMAGE</span>
+        </a>
+      </div>
+    )}
+    <span class="story-status">{story.date}</span>
+    <h3>
+      <a href={`/article/${story.slug}/`}>{story.title}</a>
+    </h3>
+    <p>{story.dek}</p>
+  </div>
+  <a
+    href={`/article/${story.slug}/`}
+    class="story-arrow"
+    aria-label={`Read ${story.title}`}
+  >
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7" />
+    </svg>
+  </a>
+</article>
+
+<style>
+  .story-link-row {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 20px;
+    gap: 8px;
+    align-items: start;
+    padding: 13px 0 15px;
+    border-top: 1px solid var(--line);
+  }
+  .story-link-index {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+    color: var(--darkgold);
+    font-weight: 700;
+    padding-top: 3px;
+  }
+  .story-link-copy .story-status {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 7px;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .story-link-copy h3 {
+    font: 600 19px / 1.12 var(--font-display);
+    color: var(--navy);
+    margin: 0 0 5px;
+  }
+  .story-link-copy h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .story-link-copy h3 a:hover {
+    color: var(--darkgold);
+  }
+  .story-link-copy p {
+    font-size: 9px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .story-image {
+    grid-column: 1 / -1;
+  }
+  .story-image img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: var(--surface);
+    display: block;
+  }
+  .photo-note {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    font-size: 7px;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2px 4px;
+    border-radius: var(--radius-sm);
+  }
+  .story-arrow {
+    color: var(--navy);
+    padding-top: 3px;
+    text-decoration: none;
+  }
+  .story-arrow:hover {
+    color: var(--darkgold);
+  }
+
+  /* Compact variant */
+  .story-link-row--compact {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 0;
+  }
+  .story-link-row--compact .story-image {
+    grid-column: 1;
+  }
+  .story-link-row--compact .story-image img {
+    aspect-ratio: 1.2 / 1;
+    min-height: 82px;
+  }
+  .story-link-row--compact .story-link-copy h3 {
+    font-size: 16px;
+  }
+  .story-link-row--compact .story-link-copy p {
+    display: none;
+  }
+
+  /* Lead variant */
+  .story-link-row--lead {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    border: none;
+  }
+  .story-link-row--lead .story-image {
+    grid-column: 1;
+  }
+  .story-link-row--lead .story-image img {
+    aspect-ratio: 1.15 / 1;
+    min-height: 330px;
+    height: 100%;
+  }
+  .story-link-row--lead .story-link-copy {
+    position: relative;
+    margin-left: -22px;
+    padding: 26px 8px 25px 28px;
+    background: var(--paper);
+    border-top: 1px solid var(--navy);
+    border-bottom: 1px solid var(--line);
+  }
+  .story-link-row--lead .story-link-copy .story-status {
+    margin-bottom: 17px;
+    font-size: 7px;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .story-link-row--lead .story-link-copy h3 {
+    font: 600 clamp(34px, 4.2vw, 56px) / 0.99 var(--font-display);
+    letter-spacing: -0.04em;
+    color: var(--navy);
+    margin: 13px 0 15px;
+  }
+  .story-link-row--lead .story-link-copy p {
+    font: 500 14px / 1.65 var(--font-display);
+    color: #4e5660;
+    max-width: 32ch;
+    margin: 0 0 17px;
+  }
+</style>

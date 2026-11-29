@@ -1,0 +1,49 @@
+---
+interface Props {
+  story: {
+    title: string;
+    slug: string;
+    image?: string;
+  };
+  className?: string;
+}
+
+const { story, className = '' } = Astro.props;
+---
+
+{story.image && (
+  <a
+    href={`/article/${story.slug}/`}
+    class={`story-image ${className}`}
+    aria-label={`Read sample story: ${story.title}`}
+  >
+    <img
+      src={story.image}
+      alt="Illustrative placeholder image, to be replaced with publication photography"
+    />
+    <span class="photo-note">ILLUSTRATIVE IMAGE</span>
+  </a>
+)}
+
+<style>
+  .story-image {
+    position: relative;
+    display: block;
+  }
+  .story-image img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .photo-note {
+    position: absolute;
+    bottom: 4px;
+    left: 4px;
+    font-size: 7px;
+    letter-spacing: 0.05em;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 2px 4px;
+    border-radius: var(--radius-sm);
+  }
+</style>

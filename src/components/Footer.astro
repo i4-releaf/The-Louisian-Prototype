@@ -1,0 +1,126 @@
+---
+interface Props {}
+
+const sections = [
+  { name: 'News', slug: 'news' },
+  { name: 'Feature', slug: 'feature' },
+  { name: 'Sports', slug: 'sports' },
+  { name: 'Sci-Tech', slug: 'sci-tech' },
+  { name: 'Editorial', slug: 'editorial' },
+  { name: 'Opinion', slug: 'opinion' },
+  { name: 'Cartoon', slug: 'cartoon' },
+  { name: 'Multimedia', slug: 'multimedia' },
+];
+---
+
+<footer class="footer wrap">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-name">THE LOUISIAN</div>
+      <p>
+        The student publication of Saint Louis University<br />
+        Basic Education School, Senior High Department.
+      </p>
+      <span class="fine">
+        A student newsroom prototype · Placeholder content is illustrative.
+      </span>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <div class="footer-links">
+        <a href="/issue/">Current issue</a>
+        <a href="/editorial-board/">Editorial board</a>
+        <a href="/about/">About us</a>
+        <a href="/contact/">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h3>Sections</h3>
+      <div class="footer-links columns">
+        {sections.map((section) => (
+          <a href={`/section/${section.slug}/`}>{section.name}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 The Louisian · Saint Louis University</span>
+    <span>Independent student voices. Carefully told.</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: var(--border);
+    background: var(--surface);
+    margin-top: var(--space-3xl);
+    padding: var(--space-xl) 0;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+  .footer-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: var(--space-s);
+  }
+  .footer-name + p {
+    color: var(--ink-2);
+    font-size: var(--step--1);
+    line-height: 1.6;
+    margin: 0 0 var(--space-xs) 0;
+  }
+  .fine {
+    font-size: 10px;
+    color: var(--ink-2);
+    letter-spacing: 0.05em;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+  .footer-links a {
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: var(--step--1);
+  }
+  .footer-links a:hover {
+    color: var(--accent);
+  }
+  .footer-links h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--navy);
+    margin: 0 0 var(--space-xs) 0;
+    letter-spacing: 0.05em;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--line);
+    font-size: 10px;
+    color: var(--ink-2);
+    letter-spacing: 0.05em;
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-xl);
+    }
+    .footer-grid > div:first-child {
+      grid-column: 1 / -1;
+    }
+    .footer-links {
+      flex-direction: column;
+    }
+  }
+</style>
