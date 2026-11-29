@@ -2,7 +2,8 @@ import { defineConfig } from "astro/config";
 import netlify from "@astrojs/netlify";
 
 export default defineConfig({
-  site: "https://thelouisian.netlify.app",
+  site: "https://i4-releaf.github.io/The-Louisian-Prototype/",
+  base: "/The-Louisian-Prototype/",
   trailingSlash: "always",
   output: "static",
   adapter: netlify({}),
