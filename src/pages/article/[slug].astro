@@ -1,0 +1,173 @@
+---
+import Layout from '../../components/Layout.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import Photo from '../../components/Photo.astro';
+import { stories } from '../../data/stories';
+import { sectionSlug } from '../../data/sections';
+
+export function getStaticPaths() {
+  return stories.map((story) => ({
+    params: { slug: story.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const item = stories.find((s) => s.slug === slug);
+
+if (!item) {
+  return <></>;
+}
+
+const bodyParagraphs = [
+  'This article layout is designed for reading. The text here is a replaceable sample paragraph and makes no factual claim about a real event, person or publication achievement.',
+  'Use this space for a carefully edited story, with clear attribution and context. Keep paragraphs comfortable to read and link to relevant sources where appropriate. This area can also accommodate a pull quote, source note or embedded media when the final story calls for it.',
+];
+
+const sectionBreaks = [
+  {
+    heading: 'A reading-first page',
+    text: 'Remove this placeholder note and replace all sample copy before publishing. The page uses a restrained measure, clear section breaks and a simple return path to the relevant archive.',
+  },
+];
+---
+
+<Layout
+  title={`${item.title} — The Louisian`}
+  description={item.dek}
+>
+  <Masthead activeSection={sectionSlug(item.section)} />
+
+  <main class="wrap article-page">
+    <article class="article-wrap">
+      <div class="article-top">
+        <div class="eyebrow"><span></span>{item.section} · SAMPLE STORY</div>
+        <span class="story-status">{item.date}</span>
+      </div>
+      <h1>{item.title}</h1>
+      <p class="article-dek">{item.dek}</p>
+      <p class="placeholder-disclaimer">
+        EDITORIAL PLACEHOLDER — This sample page is not actual reporting.
+        Replace the headline, copy, byline, dates and photography with
+        verified publication material before launch.
+      </p>
+      {item.image && (
+        <figure class="article-figure">
+          <img src={item.image} alt="Illustrative placeholder for a future Louisian article" />
+          <figcaption>Illustrative placeholder image. Replace with an approved publication photograph and caption.</figcaption>
+        </figure>
+      )}
+      <div class="article-body">
+        <p class="dropcap">{bodyParagraphs[0]}</p>
+        {bodyParagraphs.slice(1).map((p, i) => (
+          <p key={i}>{p}</p>
+        ))}
+        {sectionBreaks.map((sb, i) => (
+          <>
+            <h2 key={i}>{sb.heading}</h2>
+            <p>{sb.text}</p>
+          </>
+        ))}
+        <a href={`/section/${sectionSlug(item.section)}/`} class="text-link">
+          Back to {item.section}
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  .article-page {
+    padding-bottom: var(--space-xl);
+  }
+  .article-top {
+    margin-bottom: var(--space-m);
+  }
+  .article-top .eyebrow {
+    margin-bottom: var(--space-xs);
+  }
+  .article-top .story-status {
+    display: block;
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-xs);
+  }
+  h1 {
+    font: 600 clamp(36px, 4.5vw, 56px) / 0.99 var(--font-display);
+    letter-spacing: -0.04em;
+    color: var(--navy);
+    margin: 0 0 0.75rem 0;
+  }
+  .article-dek {
+    font: 400 18px / 1.5 var(--font-ui);
+    color: var(--ink-2);
+    max-width: 68ch;
+    margin: 0 0 var(--space-m) 0;
+  }
+  .placeholder-disclaimer {
+    font-size: 13px;
+    color: var(--ink-2);
+    background: var(--surface);
+    border-left: 3px solid var(--gold);
+    padding: var(--space-s) var(--space-m);
+    margin: 0 0 var(--space-xl) 0;
+    font-style: italic;
+  }
+  .article-figure {
+    margin: 0 0 var(--space-xl) 0;
+  }
+  .article-figure img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+  }
+  .article-figure figcaption {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin-top: var(--space-xs);
+    font-style: italic;
+  }
+  .article-body {
+    max-width: 68ch;
+  }
+  .article-body p {
+    margin-bottom: var(--space-m);
+    line-height: 1.75;
+  }
+  .dropcap {
+    margin-bottom: var(--space-m);
+  }
+  .dropcap::first-letter {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+    float: left;
+    margin-right: 0.5rem;
+    margin-top: 0.1rem;
+    color: var(--navy);
+  }
+  .article-body h2 {
+    font: 600 28px / 1.1 var(--font-display);
+    color: var(--navy);
+    margin: var(--space-xl) 0 var(--space-m) 0;
+  }
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--darkgold);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .text-link:hover {
+    color: var(--navy);
+  }
+</style>
