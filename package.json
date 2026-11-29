@@ -7,14 +7,20 @@
     "dev": "echo 'Use: npm run generate'",
     "generate": "node scripts/generate-site.js",
     "build": "node scripts/generate-site.js",
-    "preview": "echo 'Site generated at dist/'"
+    "preview": "echo 'Site generated at dist/'",
+    "test": "vitest run"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "date-fns": "^3.6.0",
     "remark": "^15.0.0",
-    "remark-html": "^16.0.1",
-    "date-fns": "^3.6.0"
+    "remark-html": "^16.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }
