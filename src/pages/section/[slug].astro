@@ -1,0 +1,222 @@
+---
+import Layout from '../../components/Layout.astro';
+import Masthead from '../../components/Masthead.astro';
+import Footer from '../../components/Footer.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import Photo from '../../components/Photo.astro';
+import { stories } from '../../data/stories';
+import { sections, sectionSlug } from '../../data/sections';
+
+export function getStaticPaths() {
+  return sections.map((section) => ({
+    params: { slug: sectionSlug(section) },
+  }));
+}
+
+const { slug } = Astro.params;
+const sectionName = sections.find((s) => sectionSlug(s) === slug);
+
+if (!sectionName) {
+  return <></>;
+}
+
+const sectionStories = stories.filter((s) => s.section === sectionName);
+const lead = sectionStories[0];
+const remaining = sectionStories.slice(1);
+const deskNumber = String(sections.indexOf(sectionName) + 1).padStart(2, '0');
+---
+
+<Layout
+  title={`${sectionName} — The Louisian`}
+  description={`Reporting, ideas and creative work filed under ${sectionName}. Items shown here are editorial placeholders, not published reporting.`}
+>
+  <Masthead activeSection={sectionSlug(sectionName)} />
+
+  <main class="wrap inner-page archive-page">
+    <div class="archive-kicker">
+      <div class="eyebrow"><span></span>THE LOUISIAN · SECTION</div>
+      <span>DESK {deskNumber}</span>
+    </div>
+
+    <div class="archive-title-row">
+      <div>
+        <h1>{sectionName}</h1>
+        <p>
+          Reporting, ideas and creative work filed under {sectionName}. Items
+          shown here are editorial placeholders, not published reporting.
+        </p>
+      </div>
+    </div>
+
+    {lead ? (
+      <>
+        <section class="archive-feature">
+          {lead.image && (
+            <div class="archive-feature-copy">
+              <div class="eyebrow"><span></span>{lead.section} · SAMPLE FILE</div>
+              <h2>
+                <a href={`/article/${lead.slug}/`}>{lead.title}</a>
+              </h2>
+              <p>{lead.dek}</p>
+              <span class="story-status">{lead.date}</span>
+            </div>
+          )}
+          {!lead.image && (
+            <div class="archive-feature-copy">
+              <div class="eyebrow"><span></span>{lead.section} · SAMPLE FILE</div>
+              <h2>
+                <a href={`/article/${lead.slug}/`}>{lead.title}</a>
+              </h2>
+              <p>{lead.dek}</p>
+              <span class="story-status">{lead.date}</span>
+            </div>
+          )}
+          {lead.image && <Photo story={lead} className="archive-photo" />}
+        </section>
+
+        <section class="archive-lower">
+          <div class="archive-lower-heading">
+            <h2>From the {sectionName.toLowerCase()} desk</h2>
+            <span>PLACEHOLDER ARCHIVE</span>
+          </div>
+          {remaining.length > 0 ? (
+            remaining.map((story, i) => (
+              <StoryCard
+                key={story.slug}
+                story={story}
+                numbered={`0${i + 2}`}
+              />
+            ))
+          ) : (
+            <p class="archive-empty">
+              More {sectionName.toLowerCase()} stories will appear here when
+              approved publication material is added.
+            </p>
+          )}
+        </section>
+      </>
+    ) : (
+      <div class="archive-empty archive-empty-large">
+        This desk is open for its first approved story. Replace this placeholder
+        with verified {sectionName.toLowerCase()} coverage.
+      </div>
+    )}
+  </main>
+
+  <Footer slot="footer" />
+</Layout>
+
+<style>
+  .archive-page {
+    padding-bottom: var(--space-xl);
+  }
+  .archive-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: var(--space-m);
+  }
+  .archive-kicker > span {
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    color: var(--darkgold);
+    font-weight: 700;
+  }
+  .archive-title-row {
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 0.5fr);
+    align-items: end;
+    gap: 40px;
+    padding: 23px 0 27px;
+    border-bottom: 3px double var(--line);
+  }
+  .archive-title-row h1 {
+    font: 500 clamp(54px, 7vw, 88px) / 0.9 var(--font-display);
+    letter-spacing: -0.05em;
+    color: var(--navy);
+    margin: 0;
+  }
+  .archive-title-row p {
+    font-size: 11px;
+    color: var(--ink-2);
+    line-height: 1.7;
+    max-width: 340px;
+    margin: 0 0 2px;
+  }
+  .archive-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: 7%;
+    align-items: center;
+    padding: 32px 0 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .archive-feature:has(.story-image) {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  }
+  .archive-feature:not(:has(.story-image)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .archive-feature-copy {
+    max-width: 420px;
+    padding: 0 0 0 18px;
+    border-left: 2px solid var(--gold);
+  }
+  .archive-feature-copy h2 {
+    font: 600 clamp(32px, 4vw, 49px) / 1.02 var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    margin: 11px 0 13px;
+  }
+  .archive-feature-copy p {
+    font: 500 14px / 1.6 var(--font-display);
+    color: #555;
+    margin: 0 0 11px;
+    max-width: 40ch;
+  }
+  .archive-feature-copy .story-status {
+    display: block;
+    margin: 0 0 16px;
+  }
+  .archive-photo img {
+    aspect-ratio: 1.48 / 1;
+    max-height: 430px;
+  }
+  .archive-lower {
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr;
+    column-gap: 7%;
+    padding: 27px 0 10px;
+  }
+  .archive-lower-heading {
+    grid-row: 1 / span 5;
+    padding-top: 11px;
+  }
+  .archive-lower-heading h2 {
+    font: 600 24px / 1.1 var(--font-display);
+    color: var(--navy);
+    margin: 0 0 8px;
+  }
+  .archive-lower-heading span {
+    font-size: 7px;
+    letter-spacing: 0.15em;
+    color: var(--ink-2);
+  }
+  .archive-lower .story-link-row {
+    grid-column: 2;
+  }
+  .archive-empty {
+    font: 500 13px / 1.65 var(--font-display);
+    color: var(--ink-2);
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+  }
+  .archive-empty-large {
+    margin: 30px 0;
+    max-width: 540px;
+    padding: 22px 0;
+    border-block: 1px solid var(--line);
+  }
+</style>
