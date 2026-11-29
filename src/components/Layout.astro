@@ -7,6 +7,7 @@ interface Props {
 const { title = 'The Louisian', description } = Astro.props;
 import BreakingTicker from './BreakingTicker.astro';
 import { stories } from '../data/stories';
+import '../styles/global.css';
 ---
 
 <!DOCTYPE html>
@@ -24,7 +25,6 @@ import { stories } from '../data/stories';
     </script>
     {title && <title>{title} — The Louisian</title>}
     {description && <meta name="description" content={description} />}
-    <link rel="stylesheet" href="/global.css" />
   </head>
   <body class="bg-paper text-ink">
     <a href="#main" class="skip-link">Skip to content</a>
