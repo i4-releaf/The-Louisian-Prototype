@@ -5,7 +5,9 @@ import Footer from '../components/Footer.astro';
 import StoryCard from '../components/StoryCard.astro';
 import Photo from '../components/Photo.astro';
 import IssueBand from '../components/IssueBand.astro';
+import VideoSection from '../components/VideoSection.astro';
 import { stories } from '../data/stories';
+import { videos } from '../data/videos';
 import { sections, sectionSlug } from '../data/sections';
 
 const lead = stories[0];
@@ -92,6 +94,9 @@ const rest = stories.slice(3);
       <a href="/contact/#privacy" style="color: var(--gold);">View our privacy policy.</a>
     </p>
   </section>
+
+  <!-- Video section -->
+  <VideoSection videos={videos} />
 
   <!-- Section index -->
   <section class="wrap section-index">
