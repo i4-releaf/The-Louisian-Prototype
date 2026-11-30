@@ -37,3 +37,17 @@ yarn-error.log*
 
 # TypeScript cache
 *.tsbuildinfo
+
+# Astro build cache
+.astro/
+
+# AI tooling artifacts
+.manus/
+.opencode/
+docs/superpowers/
+
+# Separate project bundle
+louisian-source-bundle/
+
+# Planning docs (generated during development)
+.planning/
